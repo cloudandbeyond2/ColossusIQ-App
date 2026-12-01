@@ -169,20 +169,24 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
   List<Map<String, dynamic>> _getFilteredReports() {
     final query = _searchController.text.trim().toLowerCase();
     return _reports.where((r) {
-      final matchesQuery = query.isEmpty ||
+      final matchesQuery =
+          query.isEmpty ||
           (r['title'] as String).toLowerCase().contains(query) ||
           (r['description'] as String).toLowerCase().contains(query) ||
           (r['scope'] as String).toLowerCase().contains(query);
 
-      final matchesType = _selectedType == 'All' ||
+      final matchesType =
+          _selectedType == 'All' ||
           (r['type'] as String).toLowerCase() == _selectedType.toLowerCase() ||
           (r['domain'] as String).toLowerCase() == _selectedType.toLowerCase();
 
-      final matchesScope = _selectedScope == 'All Scopes' ||
+      final matchesScope =
+          _selectedScope == 'All Scopes' ||
           (r['scope'] as String).toLowerCase() ==
               _selectedScope.toLowerCase().replaceAll(' (all)', '');
 
-      final matchesPeriod = _selectedPeriod == 'All Periods' ||
+      final matchesPeriod =
+          _selectedPeriod == 'All Periods' ||
           (r['period'] as String).toLowerCase() ==
               _selectedPeriod.toLowerCase();
 
@@ -231,11 +235,7 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
         gradient: const LinearGradient(
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
-          colors: [
-            Color(0xFF161E4A),
-            Color(0xFF222B68),
-            Color(0xFF38439E),
-          ],
+          colors: [Color(0xFF161E4A), Color(0xFF222B68), Color(0xFF38439E)],
         ),
       ),
       child: ClipRRect(
@@ -243,9 +243,7 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(
-                painter: _BlueprintGridPainter(),
-              ),
+              child: CustomPaint(painter: _BlueprintGridPainter()),
             ),
             // Watermark document icon
             Positioned(
@@ -282,8 +280,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                                 color: Colors.white.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: const Icon(Icons.arrow_back,
-                                  size: 14, color: Colors.white),
+                              child: const Icon(
+                                Icons.arrow_back,
+                                size: 14,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ],
@@ -295,10 +296,13 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        Text('›',
-                            style: GoogleFonts.poppins(
-                                fontSize: 11,
-                                color: Colors.white.withValues(alpha: 0.5))),
+                        Text(
+                          '›',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            color: Colors.white.withValues(alpha: 0.5),
+                          ),
+                        ),
                         const SizedBox(width: 6),
                         Text(
                           'Institution',
@@ -308,10 +312,13 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        Text('›',
-                            style: GoogleFonts.poppins(
-                                fontSize: 11,
-                                color: Colors.white.withValues(alpha: 0.5))),
+                        Text(
+                          '›',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            color: Colors.white.withValues(alpha: 0.5),
+                          ),
+                        ),
                         const SizedBox(width: 6),
                         Text(
                           'Reports',
@@ -336,8 +343,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           color: const Color(0xFFF59E0B).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: const Color(0xFFF59E0B)
-                                .withValues(alpha: 0.35),
+                            color: const Color(
+                              0xFFF59E0B,
+                            ).withValues(alpha: 0.35),
                             width: 1,
                           ),
                         ),
@@ -356,14 +364,16 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                               children: [
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 9, vertical: 3),
+                                    horizontal: 9,
+                                    vertical: 3,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color:
-                                        Colors.white.withValues(alpha: 0.16),
+                                    color: Colors.white.withValues(alpha: 0.16),
                                     borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
-                                      color:
-                                          Colors.white.withValues(alpha: 0.3),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.3,
+                                      ),
                                     ),
                                   ),
                                   child: Text(
@@ -379,7 +389,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                                 const SizedBox(width: 8),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 9, vertical: 3),
+                                    horizontal: 9,
+                                    vertical: 3,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFD97706),
                                     borderRadius: BorderRadius.circular(8),
@@ -473,8 +485,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                       color: const Color(0xFF64748B),
                     ),
                   ),
-                  const Icon(Icons.description_outlined,
-                      size: 16, color: Color(0xFF64748B)),
+                  const Icon(
+                    Icons.description_outlined,
+                    size: 16,
+                    color: Color(0xFF64748B),
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
@@ -492,7 +507,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                   const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 7, vertical: 2),
+                      horizontal: 7,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFEEF2FF),
                       borderRadius: BorderRadius.circular(6),
@@ -667,11 +684,16 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                         fontSize: 12,
                         color: const Color(0xFF94A3B8),
                       ),
-                      prefixIcon: const Icon(Icons.search,
-                          size: 18, color: Color(0xFF94A3B8)),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        size: 18,
+                        color: Color(0xFF94A3B8),
+                      ),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 10),
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
                     ),
                   ),
                 );
@@ -690,9 +712,12 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                     backgroundColor: const Color(0xFF1E2865),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 11),
+                      horizontal: 16,
+                      vertical: 11,
+                    ),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8)),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                     elevation: 0,
                   ),
                 );
@@ -731,8 +756,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                   physics: const BouncingScrollPhysics(),
                   child: Row(
                     children: [
-                      const Icon(Icons.filter_list_rounded,
-                          size: 15, color: Color(0xFF64748B)),
+                      const Icon(
+                        Icons.filter_list_rounded,
+                        size: 15,
+                        color: Color(0xFF64748B),
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         'TYPE:',
@@ -752,7 +780,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                             borderRadius: BorderRadius.circular(6),
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 5),
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
                                 color: isSelected
                                     ? const Color(0xFF1E2865)
@@ -787,8 +817,7 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                       child: _buildDropdownContainer(
                         value: _selectedScope,
                         items: _scopes,
-                        onChanged: (v) =>
-                            setState(() => _selectedScope = v!),
+                        onChanged: (v) => setState(() => _selectedScope = v!),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -797,8 +826,7 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                       child: _buildDropdownContainer(
                         value: _selectedPeriod,
                         items: _periods,
-                        onChanged: (v) =>
-                            setState(() => _selectedPeriod = v!),
+                        onChanged: (v) => setState(() => _selectedPeriod = v!),
                       ),
                     ),
                   ],
@@ -877,21 +905,23 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
           value: value,
           isDense: true,
           isExpanded: true,
-          icon: const Icon(Icons.keyboard_arrow_down,
-              size: 16, color: Color(0xFF64748B)),
+          icon: const Icon(
+            Icons.keyboard_arrow_down,
+            size: 16,
+            color: Color(0xFF64748B),
+          ),
           style: GoogleFonts.poppins(
             fontSize: 11.5,
             color: const Color(0xFF334155),
             fontWeight: FontWeight.w500,
           ),
           items: items
-              .map((item) => DropdownMenuItem(
-                    value: item,
-                    child: Text(
-                      item,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ))
+              .map(
+                (item) => DropdownMenuItem(
+                  value: item,
+                  child: Text(item, overflow: TextOverflow.ellipsis),
+                ),
+              )
               .toList(),
           onChanged: onChanged,
         ),
@@ -986,8 +1016,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
         alignment: Alignment.center,
         child: Column(
           children: [
-            const Icon(Icons.description_outlined,
-                size: 38, color: Color(0xFF94A3B8)),
+            const Icon(
+              Icons.description_outlined,
+              size: 38,
+              color: Color(0xFF94A3B8),
+            ),
             const SizedBox(height: 8),
             Text(
               'No reports match your filters',
@@ -1020,8 +1053,7 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 840),
             child: DataTable(
-              headingRowColor:
-                  WidgetStateProperty.all(const Color(0xFFFBF8F2)),
+              headingRowColor: WidgetStateProperty.all(const Color(0xFFFBF8F2)),
               headingRowHeight: 42,
               dataRowMinHeight: 56,
               dataRowMaxHeight: 64,
@@ -1144,7 +1176,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                     DataCell(
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFEEF2FF),
                           borderRadius: BorderRadius.circular(6),
@@ -1178,7 +1212,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 2),
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(4),
@@ -1195,7 +1231,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           const SizedBox(width: 4),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 2),
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(4),
@@ -1243,8 +1281,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
-                            icon: const Icon(Icons.visibility_outlined,
-                                size: 16, color: Color(0xFF64748B)),
+                            icon: const Icon(
+                              Icons.visibility_outlined,
+                              size: 16,
+                              color: Color(0xFF64748B),
+                            ),
                             onPressed: () => _showReportPreviewDialog(r),
                             tooltip: 'Preview Report',
                             padding: EdgeInsets.zero,
@@ -1252,8 +1293,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           ),
                           const SizedBox(width: 14),
                           IconButton(
-                            icon: const Icon(Icons.file_download_outlined,
-                                size: 16, color: Color(0xFF64748B)),
+                            icon: const Icon(
+                              Icons.file_download_outlined,
+                              size: 16,
+                              color: Color(0xFF64748B),
+                            ),
                             onPressed: () {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
@@ -1309,36 +1353,49 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           color: const Color(0xFF64748B),
                         ),
                       ),
-                      Container(
+                      SizedBox(
+                        width: 58,
                         height: 28,
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFAF9F6),
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton<int>(
-                            value: _rowsPerPage,
-                            isDense: true,
-                            style: GoogleFonts.poppins(
-                              fontSize: 11.5,
-                              color: const Color(0xFF0F172A),
-                              fontWeight: FontWeight.w600,
-                            ),
-                            icon: const Icon(Icons.keyboard_arrow_down,
-                                size: 14, color: Color(0xFF64748B)),
-                            items: [5, 10, 20]
-                                .map((n) => DropdownMenuItem(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFAF9F6),
+                            borderRadius: BorderRadius.circular(4),
+                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                          ),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton<int>(
+                              value: _rowsPerPage,
+                              isDense: true,
+                              isExpanded: true,
+                              iconSize: 14,
+                              alignment: AlignmentDirectional.center,
+                              style: GoogleFonts.poppins(
+                                fontSize: 11.5,
+                                color: const Color(0xFF0F172A),
+                                fontWeight: FontWeight.w600,
+                              ),
+                              icon: const Icon(
+                                Icons.keyboard_arrow_down,
+                                size: 14,
+                                color: Color(0xFF64748B),
+                              ),
+                              items: [5, 10, 20]
+                                  .map(
+                                    (n) => DropdownMenuItem(
                                       value: n,
-                                      child: Text("$n"),
-                                    ))
-                                .toList(),
-                            onChanged: (v) {
-                              if (v != null) {
-                                setState(() => _rowsPerPage = v);
-                              }
-                            },
+                                      child: Text(
+                                        "$n",
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: (v) {
+                                if (v != null) {
+                                  setState(() => _rowsPerPage = v);
+                                }
+                              },
+                            ),
                           ),
                         ),
                       ),
@@ -1362,7 +1419,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                     onTap: null,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 4),
+                        horizontal: 6,
+                        vertical: 4,
+                      ),
                       child: Text(
                         "< Prev",
                         style: GoogleFonts.poppins(
@@ -1395,7 +1454,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                     onTap: null,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 4),
+                        horizontal: 6,
+                        vertical: 4,
+                      ),
                       child: Text(
                         "Next >",
                         style: GoogleFonts.poppins(
@@ -1421,10 +1482,7 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
 
               return Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  leftInfo,
-                  rightControls,
-                ],
+                children: [leftInfo, rightControls],
               );
             },
           ),
@@ -1472,8 +1530,10 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
               ),
               const SizedBox(width: 12),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 3,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFCCFBF1),
                   borderRadius: BorderRadius.circular(12),
@@ -1509,9 +1569,7 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child: CustomPaint(
-                      painter: _BlueprintGridPainter(),
-                    ),
+                    child: CustomPaint(painter: _BlueprintGridPainter()),
                   ),
                   Center(
                     child: Column(
@@ -1583,10 +1641,13 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
       builder: (dialogCtx) => StatefulBuilder(
         builder: (ctx, setDialogState) => Dialog(
           backgroundColor: Colors.white,
-          insetPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 24,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 500),
             child: Padding(
@@ -1641,8 +1702,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           borderRadius: BorderRadius.circular(6),
                           child: const Padding(
                             padding: EdgeInsets.all(4),
-                            child: Icon(Icons.close_rounded,
-                                size: 18, color: Color(0xFF64748B)),
+                            child: Icon(
+                              Icons.close_rounded,
+                              size: 18,
+                              color: Color(0xFF64748B),
+                            ),
                           ),
                         ),
                       ],
@@ -1669,16 +1733,20 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           color: const Color(0xFF94A3B8),
                         ),
                         contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 10),
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide:
-                              const BorderSide(color: Color(0xFFCBD5E1)),
+                          borderSide: const BorderSide(
+                            color: Color(0xFFCBD5E1),
+                          ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide:
-                              const BorderSide(color: Color(0xFFE2E8F0)),
+                          borderSide: const BorderSide(
+                            color: Color(0xFFE2E8F0),
+                          ),
                         ),
                       ),
                     ),
@@ -1704,11 +1772,13 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                             Container(
                               height: 40,
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 12),
+                                horizontal: 12,
+                              ),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                    color: const Color(0xFFCBD5E1)),
+                                  color: const Color(0xFFCBD5E1),
+                                ),
                               ),
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton<String>(
@@ -1720,15 +1790,19 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                                     color: const Color(0xFF1E293B),
                                   ),
                                   icon: const Icon(
-                                      Icons.keyboard_arrow_down_rounded,
-                                      size: 16),
+                                    Icons.keyboard_arrow_down_rounded,
+                                    size: 16,
+                                  ),
                                   items: domains
-                                      .map((d) => DropdownMenuItem(
-                                            value: d,
-                                            child: Text(d,
-                                                overflow:
-                                                    TextOverflow.ellipsis),
-                                          ))
+                                      .map(
+                                        (d) => DropdownMenuItem(
+                                          value: d,
+                                          child: Text(
+                                            d,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      )
                                       .toList(),
                                   onChanged: (v) {
                                     if (v != null) {
@@ -1756,11 +1830,13 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                             Container(
                               height: 40,
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 12),
+                                horizontal: 12,
+                              ),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                    color: const Color(0xFFCBD5E1)),
+                                  color: const Color(0xFFCBD5E1),
+                                ),
                               ),
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton<String>(
@@ -1772,20 +1848,23 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                                     color: const Color(0xFF1E293B),
                                   ),
                                   icon: const Icon(
-                                      Icons.keyboard_arrow_down_rounded,
-                                      size: 16),
+                                    Icons.keyboard_arrow_down_rounded,
+                                    size: 16,
+                                  ),
                                   items: scopesList
-                                      .map((s) => DropdownMenuItem(
-                                            value: s,
-                                            child: Text(s,
-                                                overflow:
-                                                    TextOverflow.ellipsis),
-                                          ))
+                                      .map(
+                                        (s) => DropdownMenuItem(
+                                          value: s,
+                                          child: Text(
+                                            s,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      )
                                       .toList(),
                                   onChanged: (v) {
                                     if (v != null) {
-                                      setDialogState(
-                                          () => departmentScope = v);
+                                      setDialogState(() => departmentScope = v);
                                     }
                                   },
                                 ),
@@ -1830,16 +1909,20 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                       style: GoogleFonts.poppins(fontSize: 12.5),
                       decoration: InputDecoration(
                         contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 10),
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide:
-                              const BorderSide(color: Color(0xFFCBD5E1)),
+                          borderSide: const BorderSide(
+                            color: Color(0xFFCBD5E1),
+                          ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide:
-                              const BorderSide(color: Color(0xFFCBD5E1)),
+                          borderSide: const BorderSide(
+                            color: Color(0xFFCBD5E1),
+                          ),
                         ),
                       ),
                     ),
@@ -1893,14 +1976,19 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                             foregroundColor: const Color(0xFF334155),
                             side: const BorderSide(color: Color(0xFFCBD5E1)),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 18, vertical: 10),
+                              horizontal: 18,
+                              vertical: 10,
+                            ),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8)),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
                           child: Text(
                             "Cancel",
                             style: GoogleFonts.poppins(
-                                fontSize: 12.5, fontWeight: FontWeight.w600),
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -1924,14 +2012,15 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                               'Sep',
                               'Oct',
                               'Nov',
-                              'Dec'
+                              'Dec',
                             ];
                             final formattedDate =
                                 "${monthNames[now.month - 1]} ${now.day}, ${now.year}";
 
                             setState(() {
                               _reports.insert(0, {
-                                'id': 'rep_${DateTime.now().millisecondsSinceEpoch}',
+                                'id':
+                                    'rep_${DateTime.now().millisecondsSinceEpoch}',
                                 'title': finalTitle,
                                 'description':
                                     "${reportDomain.split(' ').first} report for Anna Institute of Technology ($departmentScope, ${periodCtrl.text.trim()}..",
@@ -1940,8 +2029,8 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                                 'type': reportDomain.contains('Placement')
                                     ? 'Placement'
                                     : (reportDomain.contains('Academic')
-                                        ? 'Academic'
-                                        : 'Department'),
+                                          ? 'Academic'
+                                          : 'Department'),
                                 'domain': reportDomain.split(' ').first,
                                 'scope': departmentScope.contains('All')
                                     ? 'Institution'
@@ -2028,20 +2117,27 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                               ),
                             );
                           },
-                          icon: const Icon(Icons.auto_awesome_rounded,
-                              size: 15),
+                          icon: const Icon(
+                            Icons.auto_awesome_rounded,
+                            size: 15,
+                          ),
                           label: Text(
                             "Compile & Save Report",
                             style: GoogleFonts.poppins(
-                                fontSize: 12.5, fontWeight: FontWeight.w600),
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF6366F1),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 10),
+                              horizontal: 16,
+                              vertical: 10,
+                            ),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8)),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                             elevation: 0,
                           ),
                         ),
@@ -2076,7 +2172,8 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                 onChanged: onChanged,
                 activeColor: const Color(0xFF2563EB),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4)),
+                  borderRadius: BorderRadius.circular(4),
+                ),
               ),
             ),
             const SizedBox(width: 8),
@@ -2105,10 +2202,8 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
       barrierDismissible: true,
       builder: (dialogCtx) => Dialog(
         backgroundColor: Colors.white,
-        insetPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 680),
           child: Padding(
@@ -2129,7 +2224,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 9, vertical: 3),
+                              horizontal: 9,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFF3E8FF),
                               borderRadius: BorderRadius.circular(6),
@@ -2145,7 +2242,9 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 9, vertical: 3),
+                              horizontal: 9,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFE0F2FE),
                               borderRadius: BorderRadius.circular(6),
@@ -2173,8 +2272,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                         borderRadius: BorderRadius.circular(6),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.close_rounded,
-                              size: 18, color: Color(0xFF64748B)),
+                          child: Icon(
+                            Icons.close_rounded,
+                            size: 18,
+                            color: Color(0xFF64748B),
+                          ),
                         ),
                       ),
                     ],
@@ -2239,14 +2341,12 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                   LayoutBuilder(
                     builder: (context, c) {
                       final isMulti = c.maxWidth >= 540;
-                      final width =
-                          isMulti ? (c.maxWidth - 24) / 3 : (c.maxWidth - 12) / 2;
+                      final width = isMulti
+                          ? (c.maxWidth - 24) / 3
+                          : (c.maxWidth - 12) / 2;
 
                       final metrics = [
-                        {
-                          "label": "Scope",
-                          "value": r['scope'] as String,
-                        },
+                        {"label": "Scope", "value": r['scope'] as String},
                         {
                           "label": "Active students",
                           "value": "${r['activeStudents']}",
@@ -2281,11 +2381,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
-                                    color: const Color(0xFFE2E8F0)),
+                                  color: const Color(0xFFE2E8F0),
+                                ),
                               ),
                               child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     m['label']!,
@@ -2339,7 +2439,8 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                         physics: const BouncingScrollPhysics(),
                         child: DataTable(
                           headingRowColor: WidgetStateProperty.all(
-                              const Color(0xFFFAF9F6)),
+                            const Color(0xFFFAF9F6),
+                          ),
                           headingRowHeight: 38,
                           dataRowMinHeight: 44,
                           dataRowMaxHeight: 52,
@@ -2389,71 +2490,74 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                               ),
                             ),
                           ],
-                          rows: ((r['evaluationData'] ?? [])
-                                  as List<dynamic>)
+                          rows: ((r['evaluationData'] ?? []) as List<dynamic>)
                               .map((ev) {
-                            final status = ev['status'] as String;
-                            final isBelow = status == 'Below target';
+                                final status = ev['status'] as String;
+                                final isBelow = status == 'Below target';
 
-                            return DataRow(
-                              cells: [
-                                DataCell(
-                                  Text(
-                                    ev['category'] as String,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF0F172A),
-                                    ),
-                                  ),
-                                ),
-                                DataCell(
-                                  Text(
-                                    ev['cohort'] as String,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 11.5,
-                                      color: const Color(0xFF334155),
-                                    ),
-                                  ),
-                                ),
-                                DataCell(
-                                  Text(
-                                    ev['score'] as String,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 11.5,
-                                      fontWeight: isBelow
-                                          ? FontWeight.w700
-                                          : FontWeight.w400,
-                                      color: const Color(0xFF0F172A),
-                                    ),
-                                  ),
-                                ),
-                                DataCell(
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 8, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: isBelow
-                                          ? const Color(0xFFFEF3C7)
-                                          : const Color(0xFFF1F5F9),
-                                      borderRadius:
-                                          BorderRadius.circular(6),
-                                    ),
-                                    child: Text(
-                                      status,
-                                      style: GoogleFonts.poppins(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w600,
-                                        color: isBelow
-                                            ? const Color(0xFFD97706)
-                                            : const Color(0xFF475569),
+                                return DataRow(
+                                  cells: [
+                                    DataCell(
+                                      Text(
+                                        ev['category'] as String,
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: const Color(0xFF0F172A),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                              ],
-                            );
-                          }).toList(),
+                                    DataCell(
+                                      Text(
+                                        ev['cohort'] as String,
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 11.5,
+                                          color: const Color(0xFF334155),
+                                        ),
+                                      ),
+                                    ),
+                                    DataCell(
+                                      Text(
+                                        ev['score'] as String,
+                                        style: GoogleFonts.poppins(
+                                          fontSize: 11.5,
+                                          fontWeight: isBelow
+                                              ? FontWeight.w700
+                                              : FontWeight.w400,
+                                          color: const Color(0xFF0F172A),
+                                        ),
+                                      ),
+                                    ),
+                                    DataCell(
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 3,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: isBelow
+                                              ? const Color(0xFFFEF3C7)
+                                              : const Color(0xFFF1F5F9),
+                                          borderRadius: BorderRadius.circular(
+                                            6,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          status,
+                                          style: GoogleFonts.poppins(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w600,
+                                            color: isBelow
+                                                ? const Color(0xFFD97706)
+                                                : const Color(0xFF475569),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              })
+                              .toList(),
                         ),
                       ),
                     ),
@@ -2480,8 +2584,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.table_chart_outlined,
-                                size: 14, color: Color(0xFF059669)),
+                            icon: const Icon(
+                              Icons.table_chart_outlined,
+                              size: 14,
+                              color: Color(0xFF059669),
+                            ),
                             label: Text(
                               "Download CSV",
                               style: GoogleFonts.poppins(
@@ -2491,12 +2598,14 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(
-                                  color: Color(0xFFE2E8F0)),
+                              side: const BorderSide(color: Color(0xFFE2E8F0)),
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 8),
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
                               shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8)),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -2512,8 +2621,11 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.picture_as_pdf_outlined,
-                                size: 14, color: Color(0xFFDC2626)),
+                            icon: const Icon(
+                              Icons.picture_as_pdf_outlined,
+                              size: 14,
+                              color: Color(0xFFDC2626),
+                            ),
                             label: Text(
                               "Export PDF",
                               style: GoogleFonts.poppins(
@@ -2523,12 +2635,14 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(
-                                  color: Color(0xFFE2E8F0)),
+                              side: const BorderSide(color: Color(0xFFE2E8F0)),
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 8),
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
                               shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8)),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
                             ),
                           ),
                         ],
@@ -2539,9 +2653,12 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                         style: OutlinedButton.styleFrom(
                           side: const BorderSide(color: Color(0xFFE2E8F0)),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
                         child: Text(
                           "Close Preview",
@@ -2566,10 +2683,7 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
 
                       return Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          leftButtons,
-                          closeBtn,
-                        ],
+                        children: [leftButtons, closeBtn],
                       );
                     },
                   ),

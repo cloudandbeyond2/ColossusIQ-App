@@ -12,7 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 //     * Tab 0: Skill Gap & Industry Demand (Images 2 & 3)
 //     * Tab 1: Student Skill Inventory (Image 4)
 //     * Tab 2: Recruiter Benchmarks & Trends (Image 5)
-//     * Tab 3: Bridge Courses (0)
+//     * Tab 3: Bridge Courses with responsive cards and scheduling
 // =============================================================================
 
 class HodSkillIntelligenceScreen extends StatefulWidget {
@@ -31,6 +31,41 @@ class _HodSkillIntelligenceScreenState
   String _selectedCohort = 'All Batches';
   String _selectedDomain = 'All Domains';
   final TextEditingController _searchController = TextEditingController();
+  final List<Map<String, String>> _bridgeCourses = [
+    {
+      'title': 'NoSQL Distributed Consistency',
+      'skill': 'Unit 5: NoSQL & Distributed Consistency',
+      'status': 'Completed',
+      'duration': '4 Weeks',
+      'faculty': 'Department Faculty',
+      'department': 'Computer Science & Engineering',
+      'cohort': 'All Batches',
+      'enrolled': '0 students',
+      'id': '3ee2c567-0b24-409f-99f3-40833baedbd4',
+    },
+    {
+      'title': 'Normalization Mastery Session',
+      'skill': 'Unit 3: Normalization & Functional Dependencies',
+      'status': 'Completed',
+      'duration': '4 Weeks',
+      'faculty': 'Department Faculty',
+      'department': 'Computer Science & Engineering',
+      'cohort': 'All Batches',
+      'enrolled': '0 students',
+      'id': 'e13f90eb-6d82-47cb-b172-ca5dece543b6',
+    },
+    {
+      'title': 'AWS',
+      'skill': 'Cloud Architecture',
+      'status': 'Completed',
+      'duration': '4 Weeks',
+      'faculty': 'far',
+      'department': 'Computer Science & Engineering',
+      'cohort': '2023–2027 (Final Year)',
+      'enrolled': '0 students',
+      'id': '5598cbae-9def-4c15-b73b-df4269b9cef1',
+    },
+  ];
 
   // ---------------------------------------------------------------------------
   // DATA FOR TAB 0: SKILL INTELLIGENCE MATRIX (Image 3 - 6 skills)
@@ -266,11 +301,7 @@ class _HodSkillIntelligenceScreenState
         gradient: const LinearGradient(
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
-          colors: [
-            Color(0xFF161E4A),
-            Color(0xFF222B68),
-            Color(0xFF38439E),
-          ],
+          colors: [Color(0xFF161E4A), Color(0xFF222B68), Color(0xFF38439E)],
         ),
       ),
       child: ClipRRect(
@@ -278,9 +309,7 @@ class _HodSkillIntelligenceScreenState
         child: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(
-                painter: _BlueprintGridPainter(),
-              ),
+              child: CustomPaint(painter: _BlueprintGridPainter()),
             ),
             // Watermark hub/network on right
             Positioned(
@@ -384,18 +413,22 @@ class _HodSkillIntelligenceScreenState
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 6,
                               children: [
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 9, vertical: 3),
+                                    horizontal: 9,
+                                    vertical: 3,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFF1E2548),
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
-                                      color:
-                                          Colors.white.withValues(alpha: 0.15),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.15,
+                                      ),
                                     ),
                                   ),
                                   child: Text(
@@ -408,10 +441,11 @@ class _HodSkillIntelligenceScreenState
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 8),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 9, vertical: 3),
+                                    horizontal: 9,
+                                    vertical: 3,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFD97706),
                                     borderRadius: BorderRadius.circular(12),
@@ -484,6 +518,9 @@ class _HodSkillIntelligenceScreenState
           LayoutBuilder(
             builder: (context, constraints) {
               final isDesktop = constraints.maxWidth >= 980;
+              final filterWidth = constraints.maxWidth >= 600
+                  ? (constraints.maxWidth - 24) / 3
+                  : constraints.maxWidth;
               if (isDesktop) {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -552,7 +589,7 @@ class _HodSkillIntelligenceScreenState
                       runSpacing: 12,
                       children: [
                         SizedBox(
-                          width: 190,
+                          width: filterWidth,
                           child: _buildFilterDropdown(
                             label: 'DEPARTMENT',
                             value: _selectedDept,
@@ -566,7 +603,7 @@ class _HodSkillIntelligenceScreenState
                           ),
                         ),
                         SizedBox(
-                          width: 190,
+                          width: filterWidth,
                           child: _buildFilterDropdown(
                             label: 'COHORT / BATCH',
                             value: _selectedCohort,
@@ -580,7 +617,7 @@ class _HodSkillIntelligenceScreenState
                           ),
                         ),
                         SizedBox(
-                          width: 190,
+                          width: filterWidth,
                           child: _buildFilterDropdown(
                             label: 'DOMAIN / STREAM',
                             value: _selectedDomain,
@@ -604,46 +641,54 @@ class _HodSkillIntelligenceScreenState
           ),
           const SizedBox(height: 14),
           // Search Input
-          SizedBox(
-            width: 280,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'SEARCH',
-                  style: GoogleFonts.poppins(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.8,
-                    color: const Color(0xFF64748B),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Container(
-                  height: 38,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFCBD5E1)),
-                  ),
-                  child: TextField(
-                    controller: _searchController,
-                    decoration: InputDecoration(
-                      hintText: 'Search skill, role, student..',
-                      hintStyle: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: const Color(0xFF94A3B8),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final searchWidth =
+                  constraints.maxWidth < 280 ? constraints.maxWidth : 280.0;
+              return SizedBox(
+                width: searchWidth,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'SEARCH',
+                      style: GoogleFonts.poppins(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.8,
+                        color: const Color(0xFF64748B),
                       ),
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 9),
-                      border: InputBorder.none,
-                      isDense: true,
                     ),
-                    style: GoogleFonts.poppins(fontSize: 12.5),
-                  ),
+                    const SizedBox(height: 6),
+                    Container(
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF8FAFC),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: const Color(0xFFCBD5E1)),
+                      ),
+                      child: TextField(
+                        controller: _searchController,
+                        decoration: InputDecoration(
+                          hintText: 'Search skill, role, student..',
+                          hintStyle: GoogleFonts.poppins(
+                            fontSize: 12,
+                            color: const Color(0xFF94A3B8),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 9,
+                          ),
+                          border: InputBorder.none,
+                          isDense: true,
+                        ),
+                        style: GoogleFonts.poppins(fontSize: 12.5),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
           const SizedBox(height: 14),
           // Active filter scope: pills
@@ -701,8 +746,11 @@ class _HodSkillIntelligenceScreenState
             child: DropdownButton<String>(
               value: value,
               isExpanded: true,
-              icon: const Icon(Icons.keyboard_arrow_down_rounded,
-                  size: 18, color: Color(0xFF64748B)),
+              icon: const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 18,
+                color: Color(0xFF64748B),
+              ),
               style: GoogleFonts.poppins(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -731,8 +779,10 @@ class _HodSkillIntelligenceScreenState
           onPressed: () {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Live data synced with PostgreSQL database!',
-                    style: GoogleFonts.poppins()),
+                content: Text(
+                  'Live data synced with PostgreSQL database!',
+                  style: GoogleFonts.poppins(),
+                ),
                 backgroundColor: const Color(0xFF0F766E),
               ),
             );
@@ -742,11 +792,14 @@ class _HodSkillIntelligenceScreenState
           style: OutlinedButton.styleFrom(
             foregroundColor: const Color(0xFF334155),
             side: const BorderSide(color: Color(0xFFCBD5E1)),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             textStyle: GoogleFonts.poppins(
-                fontSize: 12, fontWeight: FontWeight.w600),
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
         OutlinedButton.icon(
@@ -756,23 +809,29 @@ class _HodSkillIntelligenceScreenState
           style: OutlinedButton.styleFrom(
             foregroundColor: const Color(0xFF334155),
             side: const BorderSide(color: Color(0xFFCBD5E1)),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             textStyle: GoogleFonts.poppins(
-                fontSize: 12, fontWeight: FontWeight.w600),
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
         ElevatedButton(
-          onPressed: () {},
+          onPressed: _showScheduleBridgeCourseDialog,
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF222B68),
             foregroundColor: Colors.white,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             textStyle: GoogleFonts.poppins(
-                fontSize: 12, fontWeight: FontWeight.w600),
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           child: const Text('Schedule Bridge Course'),
         ),
@@ -933,8 +992,10 @@ class _HodSkillIntelligenceScreenState
               const SizedBox(width: 6),
               Flexible(
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2.5,
+                  ),
                   decoration: BoxDecoration(
                     color: s['badgeBg'] as Color,
                     borderRadius: BorderRadius.circular(6),
@@ -986,13 +1047,10 @@ class _HodSkillIntelligenceScreenState
       {'title': 'Skill Gap & Industry Demand', 'icon': null},
       {
         'title': 'Student Skill Inventory',
-        'icon': Icons.people_outline_rounded
+        'icon': Icons.people_outline_rounded,
       },
-      {
-        'title': 'Recruiter Benchmarks & Trends',
-        'icon': Icons.radar_rounded
-      },
-      {'title': 'Bridge Courses (0)', 'icon': null},
+      {'title': 'Recruiter Benchmarks & Trends', 'icon': Icons.radar_rounded},
+      {'title': 'Bridge Courses (${_bridgeCourses.length})', 'icon': null},
     ];
 
     return SingleChildScrollView(
@@ -1031,8 +1089,9 @@ class _HodSkillIntelligenceScreenState
                     item['title'] as String,
                     style: GoogleFonts.poppins(
                       fontSize: 13,
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
                       color: isSelected
                           ? const Color(0xFF0F172A)
                           : const Color(0xFF64748B),
@@ -1139,28 +1198,45 @@ class _HodSkillIntelligenceScreenState
                 ),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      _buildBarCluster(
-                          label: 'Operating Systems', target: 75, actual: 68),
-                      _buildBarCluster(
-                          label: 'Machine Learning', target: 75, actual: 60),
-                      _buildBarCluster(
-                          label: 'Theory of Machines', target: 75, actual: 56),
-                    ],
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: SizedBox(
+                      width: 300,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          _buildBarCluster(
+                            label: 'Operating Systems',
+                            target: 75,
+                            actual: 68,
+                          ),
+                          _buildBarCluster(
+                            label: 'Machine Learning',
+                            target: 75,
+                            actual: 60,
+                          ),
+                          _buildBarCluster(
+                            label: 'Theory of Machines',
+                            target: 75,
+                            actual: 56,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 18,
+            runSpacing: 8,
             children: [
               _buildLegendItem(const Color(0xFF1E2548), 'Syllabus Target'),
-              const SizedBox(width: 18),
               _buildLegendItem(const Color(0xFFD97706), 'Cohort Mastery'),
             ],
           ),
@@ -1272,10 +1348,7 @@ class _HodSkillIntelligenceScreenState
                 Positioned(
                   top: 22,
                   bottom: 24,
-                  child: Container(
-                    width: 1.5,
-                    color: const Color(0xFF1E2548),
-                  ),
+                  child: Container(width: 1.5, color: const Color(0xFF1E2548)),
                 ),
                 Positioned(
                   bottom: 0,
@@ -1594,7 +1667,9 @@ class _HodSkillIntelligenceScreenState
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 12),
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFBF8F2),
                       borderRadius: BorderRadius.circular(8),
@@ -1610,47 +1685,35 @@ class _HodSkillIntelligenceScreenState
                         ),
                         Expanded(
                           flex: 14,
-                          child: Text(
-                            'SYLLABUS TARGET',
-                            style: _thStyle(),
-                          ),
+                          child: Text('SYLLABUS TARGET', style: _thStyle()),
                         ),
                         Expanded(
                           flex: 14,
-                          child: Text(
-                            'COHORT MASTERY',
-                            style: _thStyle(),
-                          ),
+                          child: Text('COHORT MASTERY', style: _thStyle()),
                         ),
                         Expanded(
                           flex: 12,
-                          child: Text(
-                            'DEFICIT / GAP',
-                            style: _thStyle(),
-                          ),
+                          child: Text('DEFICIT / GAP', style: _thStyle()),
                         ),
                         Expanded(
                           flex: 10,
-                          child: Text(
-                            'STATUS',
-                            style: _thStyle(),
-                          ),
+                          child: Text('STATUS', style: _thStyle()),
                         ),
                         Expanded(
                           flex: 12,
-                          child: Text(
-                            'STUDENTS EVALUATED',
-                            style: _thStyle(),
+                          child: Center(
+                            child: Text(
+                              'STUDENTS EVALUATED',
+                              textAlign: TextAlign.center,
+                              style: _thStyle(),
+                            ),
                           ),
                         ),
                         Expanded(
                           flex: 10,
                           child: Align(
                             alignment: Alignment.centerRight,
-                            child: Text(
-                              'ACTION',
-                              style: _thStyle(),
-                            ),
+                            child: Text('ACTION', style: _thStyle()),
                           ),
                         ),
                       ],
@@ -1685,9 +1748,7 @@ class _HodSkillIntelligenceScreenState
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: const BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: Color(0xFFF1F5F9), width: 1),
-        ),
+        border: Border(bottom: BorderSide(color: Color(0xFFF1F5F9), width: 1)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -1732,10 +1793,7 @@ class _HodSkillIntelligenceScreenState
                 Expanded(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(3),
-                    child: Container(
-                      height: 5,
-                      color: const Color(0xFF1E2548),
-                    ),
+                    child: Container(height: 5, color: const Color(0xFF1E2548)),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -1758,10 +1816,7 @@ class _HodSkillIntelligenceScreenState
                 Expanded(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(3),
-                    child: Container(
-                      height: 5,
-                      color: const Color(0xFF1E2548),
-                    ),
+                    child: Container(height: 5, color: const Color(0xFF1E2548)),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -1799,12 +1854,15 @@ class _HodSkillIntelligenceScreenState
           ),
           Expanded(
             flex: 12,
-            child: Text(
-              '${item['students']}',
-              style: GoogleFonts.poppins(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF334155),
+            child: Center(
+              child: Text(
+                '${item['students']}',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFF334155),
+                ),
               ),
             ),
           ),
@@ -1814,14 +1872,10 @@ class _HodSkillIntelligenceScreenState
               alignment: Alignment.centerRight,
               child: OutlinedButton(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Opening Bridge Course planning studio for ${item['name']}',
-                        style: GoogleFonts.poppins(),
-                      ),
-                      backgroundColor: const Color(0xFF0F766E),
-                    ),
+                  final skill = item['name'] as String;
+                  _showScheduleBridgeCourseDialog(
+                    initialSkill: skill,
+                    initialTitle: '$skill Remedial Workshop',
                   );
                 },
                 style: OutlinedButton.styleFrom(
@@ -1830,8 +1884,10 @@ class _HodSkillIntelligenceScreenState
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   textStyle: GoogleFonts.poppins(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -1923,7 +1979,8 @@ class _HodSkillIntelligenceScreenState
                       // Two Bars for Final Year (Navy: 65, Gold: 21)
                       LayoutBuilder(
                         builder: (context, barConstraints) {
-                          final spacing = (barConstraints.maxWidth * 0.35).clamp(32.0, 160.0);
+                          final spacing = (barConstraints.maxWidth * 0.35)
+                              .clamp(32.0, 160.0);
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.end,
@@ -2072,7 +2129,9 @@ class _HodSkillIntelligenceScreenState
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 12),
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFBF8F2),
                       borderRadius: BorderRadius.circular(8),
@@ -2137,9 +2196,7 @@ class _HodSkillIntelligenceScreenState
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: const BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: Color(0xFFF1F5F9), width: 1),
-        ),
+        border: Border(bottom: BorderSide(color: Color(0xFFF1F5F9), width: 1)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -2215,8 +2272,10 @@ class _HodSkillIntelligenceScreenState
               runSpacing: 4,
               children: topSkills.map((skill) {
                 return Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFE0F2FE),
                     borderRadius: BorderRadius.circular(6),
@@ -2242,8 +2301,10 @@ class _HodSkillIntelligenceScreenState
               children: gaps.map((gap) {
                 final isMet = gap == 'All criteria met';
                 return Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: isMet
                         ? const Color(0xFFFEE2E2)
@@ -2285,8 +2346,10 @@ class _HodSkillIntelligenceScreenState
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Inspecting profile of ${s['name']}',
-                          style: GoogleFonts.poppins()),
+                      content: Text(
+                        'Inspecting profile of ${s['name']}',
+                        style: GoogleFonts.poppins(),
+                      ),
                       backgroundColor: const Color(0xFF0F766E),
                     ),
                   );
@@ -2297,8 +2360,10 @@ class _HodSkillIntelligenceScreenState
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   textStyle: GoogleFonts.poppins(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -2483,11 +2548,7 @@ class _HodSkillIntelligenceScreenState
           );
         } else {
           return Column(
-            children: [
-              leftCard,
-              const SizedBox(height: 20),
-              rightCard,
-            ],
+            children: [leftCard, const SizedBox(height: 20), rightCard],
           );
         }
       },
@@ -2603,7 +2664,9 @@ class _HodSkillIntelligenceScreenState
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 12),
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFBF8F2),
                       borderRadius: BorderRadius.circular(8),
@@ -2612,8 +2675,10 @@ class _HodSkillIntelligenceScreenState
                       children: [
                         Expanded(
                           flex: 32,
-                          child: Text('EVALUATION GATE / DIMENSION',
-                              style: _thStyle()),
+                          child: Text(
+                            'EVALUATION GATE / DIMENSION',
+                            style: _thStyle(),
+                          ),
                         ),
                         Expanded(
                           flex: 22,
@@ -2621,13 +2686,17 @@ class _HodSkillIntelligenceScreenState
                         ),
                         Expanded(
                           flex: 20,
-                          child: Text('MINIMUM SCORE STANDARD',
-                              style: _thStyle()),
+                          child: Text(
+                            'MINIMUM SCORE STANDARD',
+                            style: _thStyle(),
+                          ),
                         ),
                         Expanded(
                           flex: 16,
-                          child:
-                              Text('EVALUATED POPULATION', style: _thStyle()),
+                          child: Text(
+                            'EVALUATED POPULATION',
+                            style: _thStyle(),
+                          ),
                         ),
                         Expanded(
                           flex: 16,
@@ -2640,11 +2709,15 @@ class _HodSkillIntelligenceScreenState
                   ..._gatewayThresholds.map((row) {
                     return Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 14),
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
                       decoration: const BoxDecoration(
                         border: Border(
-                          bottom:
-                              BorderSide(color: Color(0xFFF1F5F9), width: 1),
+                          bottom: BorderSide(
+                            color: Color(0xFFF1F5F9),
+                            width: 1,
+                          ),
                         ),
                       ),
                       child: Row(
@@ -2697,7 +2770,9 @@ class _HodSkillIntelligenceScreenState
                               alignment: Alignment.centerLeft,
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 4),
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFDCFCE7),
                                   borderRadius: BorderRadius.circular(6),
@@ -2727,68 +2802,632 @@ class _HodSkillIntelligenceScreenState
   }
 
   // ===========================================================================
-  // TAB 3: BRIDGE COURSES (0)
+  // TAB 3: BRIDGE COURSES
   // ===========================================================================
   Widget _buildTab3BridgeCourses() {
-    return Container(
-      padding: const EdgeInsets.all(32),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-      ),
-      child: Center(
-        child: Column(
-          children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
-                borderRadius: BorderRadius.circular(16),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final isNarrow = constraints.maxWidth < 650;
+            final heading = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Active Skill Remediation & Bridge Tracks',
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF0F172A),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Faculty-led sprints, bootcamps and micro-credentials closing measured deficits',
+                  style: GoogleFonts.poppins(
+                    fontSize: 11.5,
+                    color: const Color(0xFF64748B),
+                  ),
+                ),
+              ],
+            );
+            final createButton = ElevatedButton.icon(
+              onPressed: _showScheduleBridgeCourseDialog,
+              icon: const Icon(Icons.add_rounded, size: 16),
+              label: Text(
+                'New Bridge Course',
+                style: GoogleFonts.poppins(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-              child: const Icon(
-                Icons.alt_route_rounded,
-                size: 28,
-                color: Color(0xFF64748B),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'No Bridge Courses Scheduled',
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: const Color(0xFF0F172A),
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Schedule a targeted bridge course to remediate identified curricular deficits in Machine Learning and Control Systems.',
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                fontSize: 12.5,
-                color: const Color(0xFF64748B),
-              ),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton.icon(
-              onPressed: () {},
-              icon: const Icon(Icons.add, size: 16),
-              label: const Text('Schedule Bridge Course'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF222B68),
+                backgroundColor: const Color(0xFF283685),
                 foregroundColor: Colors.white,
+                elevation: 0,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              ),
+            );
+
+            if (isNarrow) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [heading, const SizedBox(height: 10), createButton],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: heading),
+                const SizedBox(width: 12),
+                createButton,
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 700 ? 2 : 1;
+            final cardWidth = columns == 2
+                ? (constraints.maxWidth - 12) / 2
+                : constraints.maxWidth;
+            return Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: _bridgeCourses.map((course) {
+                final isUpcoming = course['status'] == 'Upcoming';
+                return SizedBox(
+                  width: cardWidth,
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.03),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isUpcoming
+                                    ? const Color(0xFFFEF3C7)
+                                    : const Color(0xFFF1F5F9),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: Text(
+                                course['status']!,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: isUpcoming
+                                      ? const Color(0xFFD97706)
+                                      : const Color(0xFF64748B),
+                                ),
+                              ),
+                            ),
+                            const Spacer(),
+                            Text(
+                              course['duration']!,
+                              style: GoogleFonts.poppins(
+                                fontSize: 10,
+                                color: const Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          course['title']!,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF0F172A),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Target Skill: ${course['skill']}',
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            color: const Color(0xFF64748B),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF3F0E8),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: _buildCourseInfoCell(
+                                      'Faculty Lead',
+                                      course['faculty']!,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: _buildCourseInfoCell(
+                                      'Department',
+                                      course['department']!,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: _buildCourseInfoCell(
+                                      'Cohort',
+                                      course['cohort']!,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: _buildCourseInfoCell(
+                                      'Enrolled',
+                                      course['enrolled']!,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        const Divider(height: 1, color: Color(0xFFE8E1D5)),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'Targeting proficiency uplift for ${course['skill']}',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 10.5,
+                                  color: const Color(0xFF0D9488),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                course['id']!,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.right,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 9,
+                                  color: const Color(0xFF64748B),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  void _showScheduleBridgeCourseDialog({
+    String? initialSkill,
+    String? initialTitle,
+  }) {
+    var title = initialTitle ?? '';
+    var skill = initialSkill ?? '';
+    const departments = [
+      'Computer Science & Engineering',
+      'Information Technology',
+      'Artificial Intelligence',
+      'Electronics & Communication',
+    ];
+    const cohorts = [
+      '2023–2027 (Final Year)',
+      '2024–2028 (Third Year)',
+      '2025–2029 (Second Year)',
+      'All Batches',
+    ];
+    const faculty = [
+      'Department Faculty',
+      'Dr. Meena Raghavan',
+      'Dr. Anand V.',
+      'Prof. Priya Sharma',
+    ];
+    const durations = [
+      '4 Weeks Comprehensive',
+      '2 Weeks Sprint',
+      '8 Weeks Deep-Dive',
+      'Weekend Bootcamp',
+    ];
+
+    var selectedDepartment = departments.first;
+    var selectedCohort = cohorts.first;
+    var selectedFaculty = faculty.first;
+    var selectedDuration = durations.first;
+
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => Dialog(
+          backgroundColor: Colors.white,
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 24,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 540),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Schedule Curricular Bridge Course',
+                              style: GoogleFonts.poppins(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF0F172A),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Deploy targeted remediation for identified cohort skill deficits',
+                              style: GoogleFonts.poppins(
+                                fontSize: 12,
+                                color: const Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.pop(dialogContext),
+                        icon: const Icon(
+                          Icons.close_rounded,
+                          size: 20,
+                          color: Color(0xFF64748B),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                  const SizedBox(height: 16),
+                  _buildBridgeFormField(
+                    label: 'Intervention Title',
+                    hint: 'e.g. AWS Cloud Native Practitioner Sprint',
+                    initialValue: title,
+                    onChanged: (value) => title = value,
+                  ),
+                  const SizedBox(height: 14),
+                  _buildBridgeFormField(
+                    label: 'Target Skill',
+                    hint: 'e.g. Cloud Architecture (AWS / Azure / GCP)',
+                    initialValue: skill,
+                    onChanged: (value) => skill = value,
+                  ),
+                  const SizedBox(height: 14),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final isCompact = constraints.maxWidth < 420;
+                      final departmentField = _buildBridgeDropdown(
+                        label: 'Department',
+                        value: selectedDepartment,
+                        items: departments,
+                        onChanged: (value) =>
+                            setDialogState(() => selectedDepartment = value!),
+                      );
+                      final cohortField = _buildBridgeDropdown(
+                        label: 'Target Cohort',
+                        value: selectedCohort,
+                        items: cohorts,
+                        onChanged: (value) =>
+                            setDialogState(() => selectedCohort = value!),
+                      );
+                      final facultyField = _buildBridgeDropdown(
+                        label: 'Faculty Mentor / Lead',
+                        value: selectedFaculty,
+                        items: faculty,
+                        onChanged: (value) =>
+                            setDialogState(() => selectedFaculty = value!),
+                      );
+                      final durationField = _buildBridgeDropdown(
+                        label: 'Duration',
+                        value: selectedDuration,
+                        items: durations,
+                        onChanged: (value) =>
+                            setDialogState(() => selectedDuration = value!),
+                      );
+                      if (isCompact) {
+                        return Column(
+                          children: [
+                            departmentField,
+                            const SizedBox(height: 14),
+                            cohortField,
+                            const SizedBox(height: 14),
+                            facultyField,
+                            const SizedBox(height: 14),
+                            durationField,
+                          ],
+                        );
+                      }
+                      return Column(
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(child: departmentField),
+                              const SizedBox(width: 12),
+                              Expanded(child: cohortField),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(child: facultyField),
+                              const SizedBox(width: 12),
+                              Expanded(child: durationField),
+                            ],
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 20),
+                  const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton(
+                        onPressed: () => Navigator.pop(dialogContext),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: const Color(0xFF334155),
+                          side: const BorderSide(color: Color(0xFFCBD5E1)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: const Text('Cancel'),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          final trimmedTitle = title.trim();
+                          final trimmedSkill = skill.trim();
+                          if (trimmedTitle.isEmpty || trimmedSkill.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Enter an intervention title and target skill.',
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+                          setState(() {
+                            _bridgeCourses.insert(0, {
+                              'title': trimmedTitle,
+                              'skill': trimmedSkill,
+                              'status': 'Upcoming',
+                              'duration': selectedDuration
+                                  .split(' ')
+                                  .take(2)
+                                  .join(' '),
+                              'faculty': selectedFaculty,
+                              'department': selectedDepartment,
+                              'cohort': selectedCohort,
+                              'enrolled': '0 students',
+                              'id':
+                                  '${DateTime.now().millisecondsSinceEpoch}-bridge',
+                            });
+                          });
+                          Navigator.pop(dialogContext);
+                          ScaffoldMessenger.of(this.context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Bridge course "$trimmedTitle" scheduled successfully.',
+                              ),
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: const Color(0xFF0D9488),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF4F46C9),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: const Text('Deploy Intervention'),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _buildBridgeFormField({
+    required String label,
+    required String hint,
+    required String initialValue,
+    required ValueChanged<String> onChanged,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: GoogleFonts.poppins(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: const Color(0xFF0F172A),
+          ),
+        ),
+        const SizedBox(height: 6),
+        SizedBox(
+          height: 44,
+          child: TextFormField(
+            initialValue: initialValue,
+            onChanged: onChanged,
+            style: GoogleFonts.poppins(fontSize: 12.5),
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: const TextStyle(
+                fontSize: 12,
+                color: Color(0xFF94A3B8),
+              ),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBridgeDropdown({
+    required String label,
+    required String value,
+    required List<String> items,
+    required ValueChanged<String?> onChanged,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: GoogleFonts.poppins(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: const Color(0xFF0F172A),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Container(
+          height: 44,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: const Color(0xFFE2E8F0)),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              value: value,
+              isExpanded: true,
+              icon: const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 18,
+                color: Color(0xFF64748B),
+              ),
+              style: GoogleFonts.poppins(
+                fontSize: 12,
+                color: const Color(0xFF0F172A),
+              ),
+              items: items
+                  .map(
+                    (item) => DropdownMenuItem(
+                      value: item,
+                      child: Text(item, overflow: TextOverflow.ellipsis),
+                    ),
+                  )
+                  .toList(),
+              onChanged: onChanged,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCourseInfoCell(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: GoogleFonts.poppins(
+            fontSize: 9,
+            fontWeight: FontWeight.w500,
+            color: const Color(0xFF64748B),
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: GoogleFonts.poppins(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: const Color(0xFF0F172A),
+          ),
+        ),
+      ],
     );
   }
 

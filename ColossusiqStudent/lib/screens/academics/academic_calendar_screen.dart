@@ -1146,36 +1146,40 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
         const SizedBox(height: 18),
 
         // 2. Navigation Header Row (< October 2026 > Today + Create Event)
-        Row(
-          children: [
-            InkWell(
-              onTap: () => _changeMonth(-1),
-              borderRadius: BorderRadius.circular(6),
-              child: const Padding(
-                padding: EdgeInsets.all(6),
-                child: Icon(Icons.chevron_left_rounded, size: 22, color: Color(0xFF475569)),
-              ),
-            ),
-            const SizedBox(width: 4),
-            Text(
-              "${_getMonthName(_currentMonth.month)} ${_currentMonth.year}",
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: const Color(0xFF1E293B),
-              ),
-            ),
-            const SizedBox(width: 4),
-            InkWell(
-              onTap: () => _changeMonth(1),
-              borderRadius: BorderRadius.circular(6),
-              child: const Padding(
-                padding: EdgeInsets.all(6),
-                child: Icon(Icons.chevron_right_rounded, size: 22, color: Color(0xFF475569)),
-              ),
-            ),
-            const SizedBox(width: 10),
-            OutlinedButton(
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final monthNavigation = Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                InkWell(
+                  onTap: () => _changeMonth(-1),
+                  borderRadius: BorderRadius.circular(6),
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    child: Icon(Icons.chevron_left_rounded, size: 22, color: Color(0xFF475569)),
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  "${_getMonthName(_currentMonth.month)} ${_currentMonth.year}",
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF1E293B),
+                  ),
+                ),
+                const SizedBox(width: 4),
+                InkWell(
+                  onTap: () => _changeMonth(1),
+                  borderRadius: BorderRadius.circular(6),
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    child: Icon(Icons.chevron_right_rounded, size: 22, color: Color(0xFF475569)),
+                  ),
+                ),
+              ],
+            );
+            final todayButton = OutlinedButton(
               onPressed: _goToToday,
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: Color(0xFFCBD5E1)),
@@ -1188,9 +1192,8 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                 "Today",
                 style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF334155)),
               ),
-            ),
-            const Spacer(),
-            ElevatedButton.icon(
+            );
+            final createEventButton = ElevatedButton.icon(
               onPressed: _showCreateEventDialog,
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF7E84EC),
@@ -1204,8 +1207,38 @@ class _AcademicCalendarScreenState extends State<AcademicCalendarScreen> {
                 "Create Event",
                 style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600),
               ),
-            ),
-          ],
+            );
+
+            if (constraints.maxWidth < 560) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [monthNavigation, todayButton],
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: createEventButton,
+                  ),
+                ],
+              );
+            }
+
+            return Row(
+              children: [
+                monthNavigation,
+                const SizedBox(width: 10),
+                todayButton,
+                const Spacer(),
+                createEventButton,
+              ],
+            );
+          },
         ),
         const SizedBox(height: 14),
 

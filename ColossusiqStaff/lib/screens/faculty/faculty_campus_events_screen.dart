@@ -1352,7 +1352,7 @@ class _FacultyCampusEventsScreenState extends State<FacultyCampusEventsScreen> {
           child: ElevatedButton.icon(
             onPressed: () => _showEventDialog(),
             icon: const Icon(Icons.add_rounded, size: 16),
-            label: const Text("+ Create Event"),
+            label: const Text("Create Event"),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF2E2A72), // Deep purple pill
               foregroundColor: Colors.white,

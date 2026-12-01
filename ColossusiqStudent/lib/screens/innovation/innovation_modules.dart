@@ -1656,11 +1656,13 @@ class _TeamFinderScreenState extends State<TeamFinderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return PortalPageBody(
-      title: "Team Finder",
-      category: "Project & Innovation",
-      onBack: widget.onBack ?? (Navigator.canPop(context) ? () => Navigator.pop(context) : null),
-      children: [
+    return Material(
+      color: Colors.transparent,
+      child: PortalPageBody(
+        title: "Team Finder",
+        category: "Project & Innovation",
+        onBack: widget.onBack ?? (Navigator.canPop(context) ? () => Navigator.pop(context) : null),
+        children: [
         // 1. Blueprint Hero Banner (Image 1)
         const BlueprintHeroBanner(
           breadcrumb: "Home  ›  Project & Innovation  ›  Team Finder",
@@ -1949,6 +1951,7 @@ class _TeamFinderScreenState extends State<TeamFinderScreen> {
         else
           _buildCampusRequestsView(),
       ],
+      ),
     );
   }
 
@@ -2508,6 +2511,7 @@ class _TeamFinderScreenState extends State<TeamFinderScreen> {
         builder: (context, setModalState) {
           return Dialog(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
             child: Container(
               constraints: const BoxConstraints(maxWidth: 480),
               width: double.infinity,
@@ -2639,20 +2643,26 @@ class _TeamFinderScreenState extends State<TeamFinderScreen> {
                   const SizedBox(height: 22),
 
                   // Actions
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      OutlinedButton(
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final isNarrow = constraints.maxWidth < 360;
+                      final cancelButton = OutlinedButton(
                         onPressed: () => Navigator.pop(ctx),
                         style: OutlinedButton.styleFrom(
                           side: const BorderSide(color: Color(0xFFCBD5E1)),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                         ),
-                        child: Text("Cancel", style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF334155))),
-                      ),
-                      const SizedBox(width: 10),
-                      ElevatedButton(
+                        child: Text(
+                          "Cancel",
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF334155),
+                          ),
+                        ),
+                      );
+                      final confirmButton = ElevatedButton(
                         onPressed: () {
                           Navigator.pop(ctx);
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -2670,9 +2680,32 @@ class _TeamFinderScreenState extends State<TeamFinderScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                           elevation: 0,
                         ),
-                        child: Text("Confirm & Add Teammate", style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600)),
-                      ),
-                    ],
+                        child: Text(
+                          "Confirm & Add Teammate",
+                          style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600),
+                        ),
+                      );
+
+                      if (isNarrow) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            SizedBox(width: double.infinity, child: cancelButton),
+                            const SizedBox(height: 8),
+                            SizedBox(width: double.infinity, child: confirmButton),
+                          ],
+                        );
+                      }
+
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          cancelButton,
+                          const SizedBox(width: 10),
+                          confirmButton,
+                        ],
+                      );
+                    },
                   ),
                 ],
               ),

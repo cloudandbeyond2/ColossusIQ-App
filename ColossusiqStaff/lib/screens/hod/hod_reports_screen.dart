@@ -177,12 +177,14 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
       ..writeln("CATEGORY / SUBJECT,EVALUATED COHORT,ATTAINMENT SCORE,STATUS");
     final evalData = (r['evaluationData'] as List<dynamic>?) ?? [];
     for (final row in evalData) {
-      buffer.writeln([
-        row['category'],
-        row['cohort'],
-        row['score'],
-        row['status'],
-      ].map(quote).join(','));
+      buffer.writeln(
+        [
+          row['category'],
+          row['cohort'],
+          row['score'],
+          row['status'],
+        ].map(quote).join(','),
+      );
     }
     final fileName =
         "${(r['title'] as String).replaceAll(RegExp(r'[^\w.-]+'), '_')}_Report.csv";
@@ -359,8 +361,10 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                 color: PdfColor.fromHex('#FBF8F1'),
               ),
               cellStyle: const pw.TextStyle(fontSize: 8),
-              cellPadding:
-                  const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              cellPadding: const pw.EdgeInsets.symmetric(
+                horizontal: 6,
+                vertical: 4,
+              ),
             ),
           ];
         },
@@ -385,8 +389,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
       builder: (ctx) => Dialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        insetPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 620, maxHeight: 720),
           child: Padding(
@@ -406,7 +409,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                         children: [
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 9, vertical: 3),
+                              horizontal: 9,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFEFF6FF),
                               borderRadius: BorderRadius.circular(6),
@@ -422,7 +427,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                           ),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 9, vertical: 3),
+                              horizontal: 9,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFEEF2FF),
                               borderRadius: BorderRadius.circular(6),
@@ -448,8 +455,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(ctx),
-                      icon: const Icon(Icons.close_rounded,
-                          size: 20, color: Color(0xFF64748B)),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        size: 20,
+                        color: Color(0xFF64748B),
+                      ),
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       splashRadius: 18,
@@ -528,17 +538,36 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                               runSpacing: 10,
                               children: [
                                 _buildPreviewStatBox(
-                                    boxWidth, 'Scope', metrics['scope'] ?? 'Institution'),
-                                _buildPreviewStatBox(boxWidth, 'Active students',
-                                    metrics['activeStudents'] ?? '5'),
-                                _buildPreviewStatBox(boxWidth, 'Faculty & staff',
-                                    metrics['facultyStaff'] ?? '6'),
-                                _buildPreviewStatBox(boxWidth,
-                                    'Quiz pass rate (50%+)', metrics['quizPassRate'] ?? '57.1%'),
-                                _buildPreviewStatBox(boxWidth, 'Students at risk',
-                                    metrics['studentsAtRisk'] ?? '1 of 3'),
-                                _buildPreviewStatBox(boxWidth, 'Offers recorded',
-                                    metrics['offersRecorded'] ?? '46 from 5 drives'),
+                                  boxWidth,
+                                  'Scope',
+                                  metrics['scope'] ?? 'Institution',
+                                ),
+                                _buildPreviewStatBox(
+                                  boxWidth,
+                                  'Active students',
+                                  metrics['activeStudents'] ?? '5',
+                                ),
+                                _buildPreviewStatBox(
+                                  boxWidth,
+                                  'Faculty & staff',
+                                  metrics['facultyStaff'] ?? '6',
+                                ),
+                                _buildPreviewStatBox(
+                                  boxWidth,
+                                  'Quiz pass rate (50%+)',
+                                  metrics['quizPassRate'] ?? '57.1%',
+                                ),
+                                _buildPreviewStatBox(
+                                  boxWidth,
+                                  'Students at risk',
+                                  metrics['studentsAtRisk'] ?? '1 of 3',
+                                ),
+                                _buildPreviewStatBox(
+                                  boxWidth,
+                                  'Offers recorded',
+                                  metrics['offersRecorded'] ??
+                                      '46 from 5 drives',
+                                ),
                               ],
                             );
                           },
@@ -576,7 +605,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                     Container(
                                       color: const Color(0xFFFAF7F0),
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 14, vertical: 10),
+                                        horizontal: 14,
+                                        vertical: 10,
+                                      ),
                                       child: Row(
                                         children: [
                                           Expanded(
@@ -601,7 +632,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                                   fontSize: 9.5,
                                                   fontWeight: FontWeight.w700,
                                                   letterSpacing: 0.6,
-                                                  color: const Color(0xFF64748B),
+                                                  color: const Color(
+                                                    0xFF64748B,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -616,7 +649,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                                   fontSize: 9.5,
                                                   fontWeight: FontWeight.w700,
                                                   letterSpacing: 0.6,
-                                                  color: const Color(0xFF64748B),
+                                                  color: const Color(
+                                                    0xFF64748B,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -631,7 +666,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                                   fontSize: 10,
                                                   fontWeight: FontWeight.w700,
                                                   letterSpacing: 0.6,
-                                                  color: const Color(0xFF64748B),
+                                                  color: const Color(
+                                                    0xFF64748B,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -645,11 +682,14 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                       final item = evalData[idx];
                                       return Container(
                                         padding: const EdgeInsets.symmetric(
-                                            horizontal: 14, vertical: 10),
+                                          horizontal: 14,
+                                          vertical: 10,
+                                        ),
                                         decoration: const BoxDecoration(
                                           border: Border(
                                             top: BorderSide(
-                                                color: Color(0xFFF1F5F9)),
+                                              color: Color(0xFFF1F5F9),
+                                            ),
                                           ),
                                         ),
                                         child: Row(
@@ -661,7 +701,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                                 style: GoogleFonts.poppins(
                                                   fontSize: 11.5,
                                                   fontWeight: FontWeight.w500,
-                                                  color: const Color(0xFF1E293B),
+                                                  color: const Color(
+                                                    0xFF1E293B,
+                                                  ),
                                                 ),
                                               ),
                                             ),
@@ -672,8 +714,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                                   item['cohort'] as String,
                                                   style: GoogleFonts.poppins(
                                                     fontSize: 12,
-                                                    color:
-                                                        const Color(0xFF334155),
+                                                    color: const Color(
+                                                      0xFF334155,
+                                                    ),
                                                   ),
                                                 ),
                                               ),
@@ -686,8 +729,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                                   style: GoogleFonts.poppins(
                                                     fontSize: 12,
                                                     fontWeight: FontWeight.w700,
-                                                    color:
-                                                        const Color(0xFF0F172A),
+                                                    color: const Color(
+                                                      0xFF0F172A,
+                                                    ),
                                                   ),
                                                 ),
                                               ),
@@ -698,16 +742,19 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                                 alignment:
                                                     Alignment.centerRight,
                                                 child: Container(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 8,
-                                                      vertical: 3),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 8,
+                                                        vertical: 3,
+                                                      ),
                                                   decoration: BoxDecoration(
-                                                    color: item['statusBg']
-                                                        as Color,
+                                                    color:
+                                                        item['statusBg']
+                                                            as Color,
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                            4),
+                                                          4,
+                                                        ),
                                                   ),
                                                   child: Text(
                                                     item['status'] as String,
@@ -715,8 +762,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                                       fontSize: 10.5,
                                                       fontWeight:
                                                           FontWeight.w600,
-                                                      color: item['statusColor']
-                                                          as Color,
+                                                      color:
+                                                          item['statusColor']
+                                                              as Color,
                                                     ),
                                                   ),
                                                 ),
@@ -750,8 +798,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                       children: [
                         OutlinedButton.icon(
                           onPressed: () => _downloadCsvReport(r),
-                          icon: const Icon(Icons.table_chart_outlined,
-                              size: 15, color: Color(0xFF059669)),
+                          icon: const Icon(
+                            Icons.table_chart_outlined,
+                            size: 15,
+                            color: Color(0xFF059669),
+                          ),
                           label: Text(
                             'Download CSV',
                             style: GoogleFonts.poppins(
@@ -764,16 +815,22 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                             side: const BorderSide(color: Color(0xFFA7F3D0)),
                             backgroundColor: const Color(0xFFECFDF5),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 11),
+                              horizontal: 14,
+                              vertical: 11,
+                            ),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8)),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         OutlinedButton.icon(
                           onPressed: () => _exportReportPdf(r),
-                          icon: const Icon(Icons.picture_as_pdf_outlined,
-                              size: 15, color: Color(0xFFDC2626)),
+                          icon: const Icon(
+                            Icons.picture_as_pdf_outlined,
+                            size: 15,
+                            color: Color(0xFFDC2626),
+                          ),
                           label: Text(
                             'Export PDF',
                             style: GoogleFonts.poppins(
@@ -786,9 +843,12 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                             side: const BorderSide(color: Color(0xFFFECACA)),
                             backgroundColor: const Color(0xFFFEF2F2),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 11),
+                              horizontal: 14,
+                              vertical: 11,
+                            ),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8)),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
                         ),
                       ],
@@ -799,9 +859,12 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                         foregroundColor: const Color(0xFF475569),
                         side: const BorderSide(color: Color(0xFFCBD5E1)),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 18, vertical: 11),
+                          horizontal: 18,
+                          vertical: 11,
+                        ),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8)),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
                       ),
                       child: Text(
                         'Close Preview',
@@ -866,8 +929,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
     final titleController = TextEditingController();
     String reportDomain = 'Academic (CO/PO)';
     String deptScope = 'Institution (All)';
-    final periodController =
-        TextEditingController(text: 'AY 2026-27 Odd semester');
+    final periodController = TextEditingController(
+      text: 'AY 2026-27 Odd semester',
+    );
 
     bool includePassRate = true;
     bool includeBelow60 = true;
@@ -878,10 +942,13 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => Dialog(
           backgroundColor: Colors.white,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          insetPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 24,
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520, maxHeight: 660),
             child: Padding(
@@ -900,8 +967,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                           color: const Color(0xFFEEF2FF),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.auto_awesome_rounded,
-                            color: Color(0xFF4F46E5), size: 20),
+                        child: const Icon(
+                          Icons.auto_awesome_rounded,
+                          color: Color(0xFF4F46E5),
+                          size: 20,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -929,8 +999,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(ctx),
-                        icon: const Icon(Icons.close_rounded,
-                            size: 20, color: Color(0xFF64748B)),
+                        icon: const Icon(
+                          Icons.close_rounded,
+                          size: 20,
+                          color: Color(0xFF64748B),
+                        ),
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints(),
                         splashRadius: 18,
@@ -972,24 +1045,30 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                         fontSize: 12,
                                         color: const Color(0xFF0F172A),
                                       ),
-                                      items: [
-                                        'Academic (CO/PO)',
-                                        'Faculty Performance',
-                                        'Placement & Training',
-                                        'Student Risk & Remedials',
-                                        'Institutional Accreditation',
-                                      ]
-                                          .map((d) => DropdownMenuItem(
-                                                value: d,
-                                                child: Text(d,
+                                      items:
+                                          [
+                                                'Academic (CO/PO)',
+                                                'Faculty Performance',
+                                                'Placement & Training',
+                                                'Student Risk & Remedials',
+                                                'Institutional Accreditation',
+                                              ]
+                                              .map(
+                                                (d) => DropdownMenuItem(
+                                                  value: d,
+                                                  child: Text(
+                                                    d,
                                                     overflow:
-                                                        TextOverflow.ellipsis),
-                                              ))
-                                          .toList(),
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              )
+                                              .toList(),
                                       onChanged: (val) {
                                         if (val != null) {
                                           setDialogState(
-                                              () => reportDomain = val);
+                                            () => reportDomain = val,
+                                          );
                                         }
                                       },
                                     ),
@@ -1011,25 +1090,29 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                         fontSize: 12,
                                         color: const Color(0xFF0F172A),
                                       ),
-                                      items: [
-                                        'Institution (All)',
-                                        'Computer Science & Engineering',
-                                        'Information Technology',
-                                        'AI & Data Science',
-                                        'Electronics & Communication',
-                                        'Mechanical Engineering',
-                                      ]
-                                          .map((s) => DropdownMenuItem(
-                                                value: s,
-                                                child: Text(s,
+                                      items:
+                                          [
+                                                'Institution (All)',
+                                                'Computer Science & Engineering',
+                                                'Information Technology',
+                                                'AI & Data Science',
+                                                'Electronics & Communication',
+                                                'Mechanical Engineering',
+                                              ]
+                                              .map(
+                                                (s) => DropdownMenuItem(
+                                                  value: s,
+                                                  child: Text(
+                                                    s,
                                                     overflow:
-                                                        TextOverflow.ellipsis),
-                                              ))
-                                          .toList(),
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              )
+                                              .toList(),
                                       onChanged: (val) {
                                         if (val != null) {
-                                          setDialogState(
-                                              () => deptScope = val);
+                                          setDialogState(() => deptScope = val);
                                         }
                                       },
                                     ),
@@ -1063,20 +1146,23 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                           _buildCheckboxTile(
                             title: 'Quiz pass-rate analytics',
                             value: includePassRate,
-                            onChanged: (v) =>
-                                setDialogState(() => includePassRate = v ?? false),
+                            onChanged: (v) => setDialogState(
+                              () => includePassRate = v ?? false,
+                            ),
                           ),
                           _buildCheckboxTile(
                             title: 'Students averaging below 60% on quizzes',
                             value: includeBelow60,
-                            onChanged: (v) =>
-                                setDialogState(() => includeBelow60 = v ?? false),
+                            onChanged: (v) => setDialogState(
+                              () => includeBelow60 = v ?? false,
+                            ),
                           ),
                           _buildCheckboxTile(
                             title: 'Placement drives, openings and offers',
                             value: includePlacement,
-                            onChanged: (v) =>
-                                setDialogState(() => includePlacement = v ?? false),
+                            onChanged: (v) => setDialogState(
+                              () => includePlacement = v ?? false,
+                            ),
                           ),
                         ],
                       ),
@@ -1096,14 +1182,19 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                           foregroundColor: const Color(0xFF475569),
                           side: const BorderSide(color: Color(0xFFCBD5E1)),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 11),
+                            horizontal: 16,
+                            vertical: 11,
+                          ),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
                         child: Text(
                           'Cancel',
                           style: GoogleFonts.poppins(
-                              fontSize: 12.5, fontWeight: FontWeight.w600),
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                       ElevatedButton.icon(
@@ -1129,11 +1220,15 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                 'scope': deptScope,
                                 'activeStudents': '5',
                                 'facultyStaff': '6',
-                                'quizPassRate': includePassRate ? '57.1%' : 'n/a',
-                                'studentsAtRisk':
-                                    includeBelow60 ? '1 of 3' : 'n/a',
-                                'offersRecorded':
-                                    includePlacement ? '46 from 5 drives' : 'n/a',
+                                'quizPassRate': includePassRate
+                                    ? '57.1%'
+                                    : 'n/a',
+                                'studentsAtRisk': includeBelow60
+                                    ? '1 of 3'
+                                    : 'n/a',
+                                'offersRecorded': includePlacement
+                                    ? '46 from 5 drives'
+                                    : 'n/a',
                               },
                               'evaluationData': [
                                 {
@@ -1186,8 +1281,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                             ),
                           );
                         },
-                        icon: const Icon(Icons.auto_awesome_rounded,
-                            size: 15, color: Colors.white),
+                        icon: const Icon(
+                          Icons.auto_awesome_rounded,
+                          size: 15,
+                          color: Colors.white,
+                        ),
                         label: Text(
                           'Compile & Save Report',
                           style: GoogleFonts.poppins(
@@ -1200,10 +1298,13 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                           backgroundColor: const Color(0xFF2E2A72),
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 18, vertical: 11),
+                            horizontal: 18,
+                            vertical: 11,
+                          ),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
                       ),
                     ],
@@ -1250,7 +1351,8 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                 onChanged: onChanged,
                 activeColor: const Color(0xFF2563EB),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(4)),
+                  borderRadius: BorderRadius.circular(4),
+                ),
               ),
             ),
             const SizedBox(width: 8),
@@ -1277,8 +1379,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
         fontSize: 12,
         color: const Color(0xFF94A3B8),
       ),
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       filled: true,
       fillColor: Colors.white,
       border: OutlineInputBorder(
@@ -1339,10 +1440,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
         gradient: const LinearGradient(
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
-          colors: [
-            Color(0xFF161E4A),
-            Color(0xFF222B68),
-          ],
+          colors: [Color(0xFF161E4A), Color(0xFF222B68)],
         ),
         boxShadow: [
           BoxShadow(
@@ -1357,9 +1455,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(
-                painter: _BlueprintGridPainter(),
-              ),
+              child: CustomPaint(painter: _BlueprintGridPainter()),
             ),
             Positioned(
               right: 18,
@@ -1447,8 +1543,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                           color: const Color(0xFFF59E0B).withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color:
-                                const Color(0xFFF59E0B).withValues(alpha: 0.35),
+                            color: const Color(
+                              0xFFF59E0B,
+                            ).withValues(alpha: 0.35),
                             width: 1,
                           ),
                         ),
@@ -1469,7 +1566,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                               children: [
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 8, vertical: 2),
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: Colors.white.withValues(alpha: 0.16),
                                     borderRadius: BorderRadius.circular(6),
@@ -1486,10 +1585,13 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                 ),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 8, vertical: 2),
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFD97706)
-                                        .withValues(alpha: 0.35),
+                                    color: const Color(
+                                      0xFFD97706,
+                                    ).withValues(alpha: 0.35),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
@@ -1677,17 +1779,21 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
         } else if (isMedium) {
           return Column(
             children: [
-              Row(children: [
-                Expanded(child: card1),
-                const SizedBox(width: 10),
-                Expanded(child: card2),
-              ]),
+              Row(
+                children: [
+                  Expanded(child: card1),
+                  const SizedBox(width: 10),
+                  Expanded(child: card2),
+                ],
+              ),
               const SizedBox(height: 10),
-              Row(children: [
-                Expanded(child: card3),
-                const SizedBox(width: 10),
-                Expanded(child: card4),
-              ]),
+              Row(
+                children: [
+                  Expanded(child: card3),
+                  const SizedBox(width: 10),
+                  Expanded(child: card4),
+                ],
+              ),
             ],
           );
         } else {
@@ -1747,11 +1853,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Icon(
-                icon,
-                size: 16,
-                color: iconColor ?? const Color(0xFF64748B),
-              ),
+              Icon(icon, size: 16, color: iconColor ?? const Color(0xFF64748B)),
             ],
           ),
           const SizedBox(height: 6),
@@ -1923,8 +2025,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.filter_alt_outlined,
-                  size: 13, color: Color(0xFF64748B)),
+              const Icon(
+                Icons.filter_alt_outlined,
+                size: 13,
+                color: Color(0xFF64748B),
+              ),
               const SizedBox(width: 4),
               Text(
                 'TYPE:',
@@ -1945,8 +2050,10 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                 borderRadius: BorderRadius.circular(6),
                 onTap: () => setState(() => _selectedType = t),
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
                     color: isSel
                         ? const Color(0xFF1E2865)
@@ -1984,21 +2091,26 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
           value: _selectedScope,
           isDense: true,
           isExpanded: true,
-          icon: const Icon(Icons.keyboard_arrow_down,
-              size: 16, color: Color(0xFF64748B)),
+          icon: const Icon(
+            Icons.keyboard_arrow_down,
+            size: 16,
+            color: Color(0xFF64748B),
+          ),
           items: _scopes
-              .map((s) => DropdownMenuItem(
-                    value: s,
-                    child: Text(
-                      s,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      style: GoogleFonts.poppins(
-                        fontSize: 11.5,
-                        color: const Color(0xFF334155),
-                      ),
+              .map(
+                (s) => DropdownMenuItem(
+                  value: s,
+                  child: Text(
+                    s,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    style: GoogleFonts.poppins(
+                      fontSize: 11.5,
+                      color: const Color(0xFF334155),
                     ),
-                  ))
+                  ),
+                ),
+              )
               .toList(),
           onChanged: (v) => setState(() => _selectedScope = v!),
         ),
@@ -2020,21 +2132,26 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
           value: _selectedPeriod,
           isDense: true,
           isExpanded: true,
-          icon: const Icon(Icons.keyboard_arrow_down,
-              size: 16, color: Color(0xFF64748B)),
+          icon: const Icon(
+            Icons.keyboard_arrow_down,
+            size: 16,
+            color: Color(0xFF64748B),
+          ),
           items: _periods
-              .map((p) => DropdownMenuItem(
-                    value: p,
-                    child: Text(
-                      p,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      style: GoogleFonts.poppins(
-                        fontSize: 11.5,
-                        color: const Color(0xFF334155),
-                      ),
+              .map(
+                (p) => DropdownMenuItem(
+                  value: p,
+                  child: Text(
+                    p,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    style: GoogleFonts.poppins(
+                      fontSize: 11.5,
+                      color: const Color(0xFF334155),
                     ),
-                  ))
+                  ),
+                ),
+              )
               .toList(),
           onChanged: (v) => setState(() => _selectedPeriod = v!),
         ),
@@ -2062,10 +2179,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
     return Container(
       decoration: const BoxDecoration(
         border: Border(
-          bottom: BorderSide(
-            color: Color(0xFFE2E8F0),
-            width: 1.5,
-          ),
+          bottom: BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
         ),
       ),
       child: SingleChildScrollView(
@@ -2106,8 +2220,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                         "${tab['title']} (${tab['count']})",
                         style: GoogleFonts.poppins(
                           fontSize: 13,
-                          fontWeight:
-                              isSelected ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight: isSelected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
                           color: isSelected
                               ? const Color(0xFF1E2865)
                               : const Color(0xFF64748B),
@@ -2141,9 +2256,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
         return false;
       }
       if (_searchQuery.isNotEmpty &&
-          !(r['title'] as String)
-              .toLowerCase()
-              .contains(_searchQuery.toLowerCase())) {
+          !(r['title'] as String).toLowerCase().contains(
+            _searchQuery.toLowerCase(),
+          )) {
         return false;
       }
       return true;
@@ -2175,7 +2290,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                   // Table Header
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 12),
+                      horizontal: 18,
+                      vertical: 12,
+                    ),
                     decoration: const BoxDecoration(
                       border: Border(
                         bottom: BorderSide(color: Color(0xFFE2E8F0)),
@@ -2266,7 +2383,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                   if (filtered.isEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                          vertical: 40, horizontal: 20),
+                        vertical: 40,
+                        horizontal: 20,
+                      ),
                       child: Center(
                         child: Text(
                           "No reports found matching your filters.",
@@ -2282,13 +2401,15 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                       final r = filtered[idx];
                       final formats =
                           (r['formats'] as List<dynamic>?)?.cast<String>() ??
-                              ['PDF', 'CSV'];
+                          ['PDF', 'CSV'];
 
                       return InkWell(
                         onTap: () => _showReportPreviewModal(r),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 18, vertical: 14),
+                            horizontal: 18,
+                            vertical: 14,
+                          ),
                           decoration: const BoxDecoration(
                             border: Border(
                               bottom: BorderSide(color: Color(0xFFF1F5F9)),
@@ -2352,7 +2473,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                   alignment: Alignment.centerLeft,
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 8, vertical: 3),
+                                      horizontal: 8,
+                                      vertical: 3,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFFEEF2FF),
                                       borderRadius: BorderRadius.circular(6),
@@ -2390,12 +2513,15 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                   children: formats.map((fmt) {
                                     return Container(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 6, vertical: 2),
+                                        horizontal: 6,
+                                        vertical: 2,
+                                      ),
                                       decoration: BoxDecoration(
                                         color: const Color(0xFFFAF7F0),
                                         borderRadius: BorderRadius.circular(4),
                                         border: Border.all(
-                                            color: const Color(0xFFEFE9DB)),
+                                          color: const Color(0xFFEFE9DB),
+                                        ),
                                       ),
                                       child: Text(
                                         fmt,
@@ -2499,9 +2625,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
             decoration: const BoxDecoration(
-              border: Border(
-                top: BorderSide(color: Color(0xFFE2E8F0)),
-              ),
+              border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
             ),
             child: Wrap(
               alignment: WrapAlignment.spaceBetween,
@@ -2527,30 +2651,40 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                         color: const Color(0xFF64748B),
                       ),
                     ),
-                    Container(
+                    SizedBox(
+                      width: 58,
                       height: 28,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: const Color(0xFFCBD5E1)),
-                      ),
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton<int>(
-                          value: _rowsPerPage,
-                          isDense: true,
-                          items: [5, 10, 20]
-                              .map((n) => DropdownMenuItem(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: const Color(0xFFCBD5E1)),
+                        ),
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<int>(
+                            value: _rowsPerPage,
+                            isDense: true,
+                            isExpanded: true,
+                            iconSize: 14,
+                            alignment: AlignmentDirectional.center,
+                            items: [5, 10, 20]
+                                .map(
+                                  (n) => DropdownMenuItem(
                                     value: n,
                                     child: Text(
                                       '$n',
-                                      style: GoogleFonts.poppins(fontSize: 11.5),
+                                      textAlign: TextAlign.center,
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 11.5,
+                                      ),
                                     ),
-                                  ))
-                              .toList(),
-                          onChanged: (v) {
-                            if (v != null) setState(() => _rowsPerPage = v);
-                          },
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (v) {
+                              if (v != null) setState(() => _rowsPerPage = v);
+                            },
+                          ),
                         ),
                       ),
                     ),
@@ -2572,7 +2706,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                       borderRadius: BorderRadius.circular(4),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(4),
@@ -2580,8 +2716,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.chevron_left,
-                                size: 14, color: Color(0xFF94A3B8)),
+                            const Icon(
+                              Icons.chevron_left,
+                              size: 14,
+                              color: Color(0xFF94A3B8),
+                            ),
                             Text(
                               'Prev',
                               style: GoogleFonts.poppins(
@@ -2595,7 +2734,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFF1E2865),
                         borderRadius: BorderRadius.circular(4),
@@ -2614,7 +2755,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                       borderRadius: BorderRadius.circular(4),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(4),
@@ -2629,8 +2772,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                 color: const Color(0xFF94A3B8),
                               ),
                             ),
-                            const Icon(Icons.chevron_right,
-                                size: 14, color: Color(0xFF94A3B8)),
+                            const Icon(
+                              Icons.chevron_right,
+                              size: 14,
+                              color: Color(0xFF94A3B8),
+                            ),
                           ],
                         ),
                       ),
@@ -2693,7 +2839,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 9, vertical: 3.5),
+                        horizontal: 9,
+                        vertical: 3.5,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFDCFCE7),
                         borderRadius: BorderRadius.circular(12),
@@ -2711,17 +2859,24 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                       ElevatedButton.icon(
                         onPressed: _showScheduleDialog,
                         icon: const Icon(Icons.add_rounded, size: 15),
-                        label: Text('New schedule',
-                            style: GoogleFonts.poppins(
-                                fontSize: 11.5, fontWeight: FontWeight.w600)),
+                        label: Text(
+                          'New schedule',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF2E2A72),
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 9),
+                            horizontal: 12,
+                            vertical: 9,
+                          ),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
                       ),
                   ],
@@ -2744,7 +2899,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [title, const SizedBox(height: 3), description],
+                        children: [
+                          title,
+                          const SizedBox(height: 3),
+                          description,
+                        ],
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -2812,7 +2971,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                   return Container(
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 12),
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
@@ -2820,8 +2981,11 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.schedule_rounded,
-                            color: Color(0xFF4F46E5), size: 19),
+                        const Icon(
+                          Icons.schedule_rounded,
+                          color: Color(0xFF4F46E5),
+                          size: 19,
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -2848,15 +3012,19 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                         ),
                         Switch.adaptive(
                           value: active,
-                          onChanged: (value) => setState(
-                              () => schedule['active'] = value),
+                          onChanged: (value) =>
+                              setState(() => schedule['active'] = value),
                         ),
                         IconButton(
                           tooltip: 'Delete schedule',
                           onPressed: () => setState(
-                              () => _automatedSchedules.remove(schedule)),
-                          icon: const Icon(Icons.delete_outline_rounded,
-                              size: 19, color: Color(0xFF64748B)),
+                            () => _automatedSchedules.remove(schedule),
+                          ),
+                          icon: const Icon(
+                            Icons.delete_outline_rounded,
+                            size: 19,
+                            color: Color(0xFF64748B),
+                          ),
                         ),
                       ],
                     ),
@@ -2884,9 +3052,12 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
         builder: (context, setDialogState) => Dialog(
           backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16)),
-          insetPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 24,
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520, maxHeight: 680),
             child: Padding(
@@ -2901,11 +3072,14 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: Text('New report schedule',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: const Color(0xFF0F172A))),
+                            child: Text(
+                              'New report schedule',
+                              style: GoogleFonts.poppins(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF0F172A),
+                              ),
+                            ),
                           ),
                           IconButton(
                             tooltip: 'Close',
@@ -2920,11 +3094,12 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                         controller: nameController,
                         validator: (value) =>
                             value == null || value.trim().isEmpty
-                                ? 'Enter a schedule name'
-                                : null,
+                            ? 'Enter a schedule name'
+                            : null,
                         style: GoogleFonts.poppins(fontSize: 12.5),
                         decoration: _dialogInputDec(
-                            hint: 'e.g. Monthly department review'),
+                          hint: 'e.g. Monthly department review',
+                        ),
                       ),
                       const SizedBox(height: 14),
                       Row(
@@ -2939,22 +3114,27 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                   isExpanded: true,
                                   decoration: _dialogInputDec(),
                                   style: GoogleFonts.poppins(
-                                      fontSize: 12,
-                                      color: const Color(0xFF0F172A)),
-                                  items: const [
-                                    'Institution-Wide',
-                                    'Academic',
-                                    'Placement',
-                                    'Faculty Performance',
-                                    'Compliance',
-                                  ]
-                                      .map((value) => DropdownMenuItem(
-                                            value: value,
-                                            child: Text(value,
-                                                overflow:
-                                                    TextOverflow.ellipsis),
-                                          ))
-                                      .toList(),
+                                    fontSize: 12,
+                                    color: const Color(0xFF0F172A),
+                                  ),
+                                  items:
+                                      const [
+                                            'Institution-Wide',
+                                            'Academic',
+                                            'Placement',
+                                            'Faculty Performance',
+                                            'Compliance',
+                                          ]
+                                          .map(
+                                            (value) => DropdownMenuItem(
+                                              value: value,
+                                              child: Text(
+                                                value,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          )
+                                          .toList(),
                                   onChanged: (value) {
                                     if (value != null) {
                                       setDialogState(() => domain = value);
@@ -2975,21 +3155,26 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                   isExpanded: true,
                                   decoration: _dialogInputDec(),
                                   style: GoogleFonts.poppins(
-                                      fontSize: 12,
-                                      color: const Color(0xFF0F172A)),
-                                  items: const [
-                                    'Institution',
-                                    'Department',
-                                    'Faculty',
-                                    'Placement',
-                                  ]
-                                      .map((value) => DropdownMenuItem(
-                                            value: value,
-                                            child: Text(value,
-                                                overflow:
-                                                    TextOverflow.ellipsis),
-                                          ))
-                                      .toList(),
+                                    fontSize: 12,
+                                    color: const Color(0xFF0F172A),
+                                  ),
+                                  items:
+                                      const [
+                                            'Institution',
+                                            'Department',
+                                            'Faculty',
+                                            'Placement',
+                                          ]
+                                          .map(
+                                            (value) => DropdownMenuItem(
+                                              value: value,
+                                              child: Text(
+                                                value,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          )
+                                          .toList(),
                                   onChanged: (value) {
                                     if (value != null) {
                                       setDialogState(() => scope = value);
@@ -3013,23 +3198,26 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                   initialValue: frequency,
                                   decoration: _dialogInputDec(),
                                   style: GoogleFonts.poppins(
-                                      fontSize: 12,
-                                      color: const Color(0xFF0F172A)),
-                                  items: const [
-                                    'Daily',
-                                    'Weekly',
-                                    'Monthly',
-                                    'Quarterly',
-                                  ]
-                                      .map((value) => DropdownMenuItem(
-                                            value: value,
-                                            child: Text(value),
-                                          ))
-                                      .toList(),
+                                    fontSize: 12,
+                                    color: const Color(0xFF0F172A),
+                                  ),
+                                  items:
+                                      const [
+                                            'Daily',
+                                            'Weekly',
+                                            'Monthly',
+                                            'Quarterly',
+                                          ]
+                                          .map(
+                                            (value) => DropdownMenuItem(
+                                              value: value,
+                                              child: Text(value),
+                                            ),
+                                          )
+                                          .toList(),
                                   onChanged: (value) {
                                     if (value != null) {
-                                      setDialogState(
-                                          () => frequency = value);
+                                      setDialogState(() => frequency = value);
                                     }
                                   },
                                 ),
@@ -3050,8 +3238,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                       context: context,
                                       initialDate: DateTime.now(),
                                       firstDate: DateTime.now(),
-                                      lastDate: DateTime.now()
-                                          .add(const Duration(days: 3650)),
+                                      lastDate: DateTime.now().add(
+                                        const Duration(days: 3650),
+                                      ),
                                     );
                                     if (selected != null) {
                                       setDialogState(() {
@@ -3061,12 +3250,15 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                     }
                                   },
                                   style: GoogleFonts.poppins(fontSize: 12.5),
-                                  decoration: _dialogInputDec(
-                                      hint: 'mm/dd/yyyy').copyWith(
-                                    suffixIcon:
-                                        const Icon(Icons.calendar_today,
-                                            size: 16),
-                                  ),
+                                  decoration:
+                                      _dialogInputDec(
+                                        hint: 'mm/dd/yyyy',
+                                      ).copyWith(
+                                        suffixIcon: const Icon(
+                                          Icons.calendar_today,
+                                          size: 16,
+                                        ),
+                                      ),
                                 ),
                               ],
                             ),
@@ -3078,8 +3270,9 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                       TextFormField(
                         controller: distributionController,
                         style: GoogleFonts.poppins(fontSize: 12.5),
-                        decoration:
-                            _dialogInputDec(hint: 'Who this report is for'),
+                        decoration: _dialogInputDec(
+                          hint: 'Who this report is for',
+                        ),
                       ),
                       const SizedBox(height: 18),
                       const Divider(height: 1),
@@ -3104,23 +3297,26 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                                   'scope': scope,
                                   'frequency': frequency,
                                   'firstRun': firstRunController.text,
-                                  'distribution':
-                                      distributionController.text.trim(),
+                                  'distribution': distributionController.text
+                                      .trim(),
                                   'active': true,
                                 });
                               });
                               Navigator.pop(dialogContext);
                               ScaffoldMessenger.of(this.context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Schedule "$name" created.',
-                                      style: GoogleFonts.poppins()),
+                                  content: Text(
+                                    'Schedule "$name" created.',
+                                    style: GoogleFonts.poppins(),
+                                  ),
                                   behavior: SnackBarBehavior.floating,
                                 ),
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF2E2A72),
-                                foregroundColor: Colors.white),
+                              backgroundColor: const Color(0xFF2E2A72),
+                              foregroundColor: Colors.white,
+                            ),
                             child: const Text('Create schedule'),
                           ),
                         ],

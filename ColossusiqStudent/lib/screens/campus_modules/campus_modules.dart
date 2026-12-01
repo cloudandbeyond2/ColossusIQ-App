@@ -65,14 +65,22 @@ class _CampusEventsScreenState extends State<CampusEventsScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Date & Venue", style: GoogleFonts.poppins(fontSize: 11, color: const Color(0xFF64748B))),
-                          const SizedBox(height: 2),
-                          Text("${e["date"]} · ${e["venue"]}", style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF0F172A))),
-                        ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("Date & Venue", style: GoogleFonts.poppins(fontSize: 11, color: const Color(0xFF64748B))),
+                            const SizedBox(height: 2),
+                            Text(
+                              "${e["date"]} · ${e["venue"]}",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF0F172A)),
+                            ),
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(6)),
@@ -83,10 +91,18 @@ class _CampusEventsScreenState extends State<CampusEventsScreen> {
                 ),
                 const SizedBox(height: 14),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Icon(Icons.people_outline_rounded, size: 16, color: Color(0xFF64748B)),
                     const SizedBox(width: 6),
-                    Text("Capacity: ${e["capacity"]} attendees · Updated: ${e["updated"]}", style: GoogleFonts.poppins(fontSize: 12, color: const Color(0xFF334155))),
+                    Expanded(
+                      child: Text(
+                        "Capacity: ${e["capacity"]} attendees · Updated: ${e["updated"]}",
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(fontSize: 12, color: const Color(0xFF334155)),
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 12),
