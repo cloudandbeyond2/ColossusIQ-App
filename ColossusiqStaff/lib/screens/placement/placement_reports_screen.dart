@@ -1332,8 +1332,10 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
             builder: (context, c) {
               final isNarrow = c.maxWidth < 620;
 
-              final leftInfo = Row(
-                mainAxisSize: MainAxisSize.min,
+              final leftInfo = Wrap(
+                spacing: 10,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
                     "Showing 1 to ${items.length} of ${items.length} reports",
@@ -1342,7 +1344,6 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                       color: const Color(0xFF64748B),
                     ),
                   ),
-                  const SizedBox(width: 14),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -1404,8 +1405,10 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                 ],
               );
 
-              final rightControls = Row(
-                mainAxisSize: MainAxisSize.min,
+              final rightControls = Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
                     "Page $_currentPage of 1",
@@ -1414,7 +1417,6 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                       color: const Color(0xFF64748B),
                     ),
                   ),
-                  const SizedBox(width: 10),
                   InkWell(
                     onTap: null,
                     child: Padding(
@@ -1431,7 +1433,6 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 6),
                   Container(
                     width: 24,
                     height: 24,
@@ -1449,7 +1450,6 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 6),
                   InkWell(
                     onTap: null,
                     child: Padding(
@@ -2214,58 +2214,54 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Top Tags: Academic pill, Institution pill, AY 2026-27 Odd semester, Close '×'
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 4,
                     children: [
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF3E8FF),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              r['domain'] ?? 'Academic',
-                              style: GoogleFonts.poppins(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF7E22CE),
-                              ),
-                            ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF3E8FF),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          r['domain'] ?? 'Academic',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF7E22CE),
                           ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFE0F2FE),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              r['scope'] ?? 'Institution',
-                              style: GoogleFonts.poppins(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF0369A1),
-                              ),
-                            ),
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE0F2FE),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          r['scope'] ?? 'Institution',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF0369A1),
                           ),
-                          Text(
-                            r['period'] ?? 'AY 2026-27 Odd semester',
-                            style: GoogleFonts.poppins(
-                              fontSize: 11.5,
-                              color: const Color(0xFF64748B),
-                            ),
-                          ),
-                        ],
+                        ),
+                      ),
+                      Text(
+                        r['period'] ?? 'AY 2026-27 Odd semester',
+                        style: GoogleFonts.poppins(
+                          fontSize: 11.5,
+                          color: const Color(0xFF64748B),
+                        ),
                       ),
                       InkWell(
                         onTap: () => Navigator.pop(dialogCtx),
@@ -2569,8 +2565,10 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                     builder: (context, c) {
                       final isNarrow = c.maxWidth < 450;
 
-                      final leftButtons = Row(
-                        mainAxisSize: MainAxisSize.min,
+                      final leftButtons = Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           OutlinedButton.icon(
                             onPressed: () {
@@ -2608,7 +2606,6 @@ class _PlacementReportsScreenState extends State<PlacementReportsScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
                           OutlinedButton.icon(
                             onPressed: () {
                               ScaffoldMessenger.of(context).showSnackBar(

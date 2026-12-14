@@ -1550,7 +1550,9 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             // Badges Row
-                            Row(
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 4,
                               children: [
                                 Container(
                                   padding: const EdgeInsets.symmetric(
@@ -1571,7 +1573,6 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 8),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 8,
@@ -2273,7 +2274,7 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: SizedBox(
-              width: 1040,
+              width: 1056,
               child: Column(
                 children: [
                   // Table Header
@@ -2350,7 +2351,7 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
                           ),
                         ),
                         const SizedBox(
-                          width: 88,
+                          width: 104,
                           child: Align(
                             alignment: Alignment.centerRight,
                             child: Text(
@@ -2552,7 +2553,7 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
 
                               // ACTIONS Column
                               SizedBox(
-                                width: 88,
+                                width: 104,
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
@@ -2664,8 +2665,10 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
                     ),
                   ],
                 ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
                       'Page 1 of 1',
@@ -2674,7 +2677,6 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
                         color: const Color(0xFF64748B),
                       ),
                     ),
-                    const SizedBox(width: 12),
                     InkWell(
                       onTap: () {},
                       borderRadius: BorderRadius.circular(4),
@@ -2706,7 +2708,6 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
@@ -2725,7 +2726,6 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 6),
                     InkWell(
                       onTap: () {},
                       borderRadius: BorderRadius.circular(4),
@@ -2857,26 +2857,35 @@ class _FacultyReportsScreenState extends State<FacultyReportsScreen> {
                       child: CustomPaint(painter: _LightBlueprintGridPainter()),
                     ),
                     Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'No schedules yet',
-                            style: GoogleFonts.poppins(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0F172A),
-                            ),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 460),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                'No schedules yet',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: const Color(0xFF0F172A),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                'The principal office has not set up any report schedules.',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 12,
+                                  color: const Color(0xFF64748B),
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'The principal office has not set up any report schedules.',
-                            style: GoogleFonts.poppins(
-                              fontSize: 12,
-                              color: const Color(0xFF64748B),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ],

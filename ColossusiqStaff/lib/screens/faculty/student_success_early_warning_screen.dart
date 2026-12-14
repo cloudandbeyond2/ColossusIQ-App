@@ -2632,22 +2632,21 @@ class _StudentSuccessEarlyWarningScreenState
                 children: [
                   // Title + Close
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          const Icon(Icons.person_outline_rounded,
-                              size: 20, color: Color(0xFF2E2A72)),
-                          const SizedBox(width: 8),
-                          Text(
-                            "Support Plan for ${s['name']}",
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0F172A),
-                            ),
+                      const Icon(Icons.person_outline_rounded,
+                          size: 20, color: Color(0xFF2E2A72)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          "Support Plan for ${s['name']}",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.poppins(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF0F172A),
                           ),
-                        ],
+                        ),
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(ctx),
@@ -2676,19 +2675,17 @@ class _StudentSuccessEarlyWarningScreenState
                               border:
                                   Border.all(color: const Color(0xFFE2E8F0)),
                             ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    "${s['name']} (${s['roll']} • ${s['dept']})",
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF1E293B),
-                                    ),
+                            child: LayoutBuilder(
+                              builder: (context, constraints) {
+                                final studentDetails = Text(
+                                  "${s['name']} (${s['roll']} • ${s['dept']})",
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF1E293B),
                                   ),
-                                ),
-                                Container(
+                                );
+                                final riskBadge = Container(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 8, vertical: 3),
                                   decoration: BoxDecoration(
@@ -2703,8 +2700,28 @@ class _StudentSuccessEarlyWarningScreenState
                                       color: const Color(0xFFDC2626),
                                     ),
                                   ),
-                                ),
-                              ],
+                                );
+
+                                if (constraints.maxWidth < 420) {
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      studentDetails,
+                                      const SizedBox(height: 8),
+                                      riskBadge,
+                                    ],
+                                  );
+                                }
+
+                                return Row(
+                                  children: [
+                                    Expanded(child: studentDetails),
+                                    const SizedBox(width: 8),
+                                    riskBadge,
+                                  ],
+                                );
+                              },
                             ),
                           ),
                           const SizedBox(height: 14),
@@ -2926,22 +2943,21 @@ class _StudentSuccessEarlyWarningScreenState
                 children: [
                   // Title + Close
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          const Icon(Icons.person_outline_rounded,
-                              size: 20, color: Color(0xFF2E2A72)),
-                          const SizedBox(width: 8),
-                          Text(
-                            "Schedule Student Support Plan",
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF0F172A),
-                            ),
+                      const Icon(Icons.person_outline_rounded,
+                          size: 20, color: Color(0xFF2E2A72)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          "Schedule Student Support Plan",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.poppins(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF0F172A),
                           ),
-                        ],
+                        ),
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(ctx),

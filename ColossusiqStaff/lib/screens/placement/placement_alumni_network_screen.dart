@@ -908,12 +908,16 @@ class _PlacementAlumniNetworkScreenState
                       ),
                       const SizedBox(width: 12),
                     ],
-                    Text(
-                      'Home  ›  Placement  ›  Alumni Network',
-                      style: GoogleFonts.poppins(
-                        fontSize: 11.5,
-                        color: Colors.white.withValues(alpha: 0.7),
-                        fontWeight: FontWeight.w400,
+                    Expanded(
+                      child: Text(
+                        'Home  ›  Placement  ›  Alumni Network',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(
+                          fontSize: 11.5,
+                          color: Colors.white.withValues(alpha: 0.7),
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
                     ),
                   ],
@@ -1376,6 +1380,7 @@ class _PlacementAlumniNetworkScreenState
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
                 value: _selectedTopic,
+                isExpanded: isNarrow,
                 icon: const Icon(Icons.keyboard_arrow_down,
                     size: 16, color: Color(0xFF64748B)),
                 style: GoogleFonts.poppins(
@@ -1385,7 +1390,11 @@ class _PlacementAlumniNetworkScreenState
                 items: _topics
                     .map((t) => DropdownMenuItem(
                           value: t,
-                          child: Text(t),
+                          child: Text(
+                            t,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ))
                     .toList(),
                 onChanged: (val) {

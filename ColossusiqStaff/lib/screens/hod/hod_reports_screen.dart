@@ -2284,7 +2284,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: SizedBox(
-              width: widget.principalManagement ? 1110 : 1040,
+              width: widget.principalManagement ? 1110 : 1080,
               child: Column(
                 children: [
                   // Table Header
@@ -2361,7 +2361,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
                           ),
                         ),
                         SizedBox(
-                          width: widget.principalManagement ? 160 : 70,
+                          width: widget.principalManagement ? 160 : 110,
                           child: Align(
                             alignment: Alignment.centerRight,
                             child: Text(
@@ -2563,7 +2563,7 @@ class _HodReportsScreenState extends State<HodReportsScreen> {
 
                               // ACTIONS Column
                               SizedBox(
-                                width: widget.principalManagement ? 160 : 70,
+                                width: widget.principalManagement ? 160 : 110,
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
